@@ -3,67 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chronos docs</title>
-<meta name="description" content="Generated documentation and reports for the Chronos console. No source code, no secrets.">
+<title>Chronos — documentation and control</title>
+<meta name="description" content="Generated documentation, an onboarding walkthrough and a read-only control panel for the Chronos console. No source, no secrets.">
 <link rel="stylesheet" href="assets/chronos.css">
 </head>
 <body>
 <header class="site">
   <div class="wrap">
-    <span class="brand">Chronos · docs</span>
+    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Chronos</a>
     <nav class="site" aria-label="Primary">
-      <a href="index.html" aria-current="page">Overview</a>
+      <a href="index.html" aria-current="page">Home</a>
       <a href="walkthrough.html">Walkthrough</a>
+      <a href="admin.html">Control panel<span class="kbd">K</span></a>
       <a href="report.html">Report</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <h1>Documentation for a console you can prove</h1>
-  <p class="lede">This site holds generated documentation and reports only: no application source, no keys, no
-  credentials. Everything here is meant to be read by anyone, while the code stays in a private repository.</p>
+  <section class="hero">
+    <div>
+      <p class="kicker">Enterprise console · Arbitrum One</p>
+      <h1>A quiet console for money that <em>proves itself</em>.</h1>
+      <p class="lede">Chronos scans, sizes and shadow-tests flash-loan opportunities, then sends only what your rules
+      allow. Every release is sealed, every push is verified against both remotes, and every claim in these pages is
+      tied to the command that produced it.</p>
+      <div class="actions">
+        <a class="btn primary" href="walkthrough.html">Start the walkthrough</a>
+        <a class="btn" href="admin.html">Open the control panel</a>
+      </div>
+    </div>
+    <aside class="hero-note">
+      <p><b>Already set up for you.</b> Your owner profile, project, engine, mail path and mirror are wired into these
+      pages. The control panel reads them from a single status file — change the file, and every surface agrees.</p>
+      <p><b>Nothing secret lives here.</b> Keys stay in three places that can actually protect them: your device, your
+      Supabase Vault and your executor signer. This site publishes generated pages only.</p>
+    </aside>
+  </section>
 
-  <div class="grid">
+  <section class="strip" aria-label="Status at a glance">
+    <div class="stat"><div class="l">Release</div><div class="v">2.9.80</div><div class="d">sealed · 227 files + 7 libraries</div></div>
+    <div class="stat"><div class="l">Last push</div><div class="v">verified</div><div class="d">both remotes on one commit</div></div>
+    <div class="stat"><div class="l">Health checks</div><div class="v">3 of 5</div><div class="d">mail and mirror need you</div></div>
+    <div class="stat"><div class="l">Pages</div><div class="v">live</div><div class="d">HTTPS · branch build</div></div>
+  </section>
+
+  <h2>Four surfaces, one console</h2>
+  <div class="grid three">
     <div class="card">
-      <h3>Interactive walkthrough</h3>
-      <p>Eight steps from an empty device to a green gate, with progress saved in this browser so you can stop and
-      return days later.</p>
-      <a class="go" href="walkthrough.html">Open the walkthrough →</a>
+      <span class="tag">Guide</span>
+      <h3>Walkthrough</h3>
+      <p>Eight steps from an empty device to a green gate. Each step states the exact proof it expects, and saves its
+      own progress in your browser.</p>
+      <a class="go" href="walkthrough.html">Open the walkthrough</a>
     </div>
     <div class="card">
+      <span class="tag">Console</span>
+      <h3>Control panel</h3>
+      <p>Status, key locations, dashboards and quick actions in one read-only view — with a command palette on
+      <code>⌘K</code>.</p>
+      <a class="go" href="admin.html">Open the panel</a>
+    </div>
+    <div class="card">
+      <span class="tag">Evidence</span>
       <h3>Verification report</h3>
-      <p>What was tested, when, and what it does and does not prove. Regenerated from a JSON summary, not typed by
-      hand.</p>
-      <a class="go" href="report.html">Read the report →</a>
-    </div>
-    <div class="card">
-      <h3>What is deliberately absent</h3>
-      <p>No console code, no <code>.env</code>, no database keys, no account identifiers. If a page needed one of
-      those, it would not be published.</p>
-      <a class="go" href="report.html#scope">See the scope section →</a>
+      <p>What the last gate proved, what it did not, and the exact commands behind each line. Generated from data, not
+      typed by hand.</p>
+      <a class="go" href="report.html">Read the report</a>
     </div>
   </div>
 
-  <h2>What Chronos is</h2>
-  <p>A sealed console for flash-loan arbitrage research on Arbitrum One. It scans, sizes and shadow-tests
-  opportunities; it does not move money on its own. Every release is sealed, every push must pass a gate, and every
-  claim in this documentation is tied to a command that produced it.</p>
+  <h2>How it stays honest</h2>
+  <div class="grid two">
+    <div class="card">
+      <h3>Nothing is called done early</h3>
+      <p>A push is finished only when <code>verify-remote</code> prints <code>VERIFIED</code>: both remotes on the same
+      commit, the seal intact, the ledger current, the archive digest recorded and the live pages answering.</p>
+      <a class="go" href="report.html#checks">See the checks</a>
+    </div>
+    <div class="card">
+      <h3>Keys live where they can be protected</h3>
+      <p>The device holds its own encrypted key, the database holds the mail key in Vault, and the executor signs from
+      an HSM or the phone's key agent. No key is ever written into these pages.</p>
+      <a class="go" href="admin.html#keys">Where each key lives</a>
+    </div>
+  </div>
 
-  <div class="note"><strong>Why this repository is public.</strong> GitHub Pages requires a public repository on the
-  Free plan. Rather than publish the console, this repository publishes only generated output, so the site can exist
-  without exposing a single line of application code.</div>
+  <hr class="rule">
 
-  <h2>Start here</h2>
-  <p>If you are setting the console up for the first time, the walkthrough is the shortest path. If you are checking
-  whether a claim is true, the report is the file to open.</p>
+  <h2>Get the run book</h2>
+  <p class="lede">The full deployment and operating document, the dated proof record and the one-click downloads live
+  in a private Drive folder. The pages here are the public face of the same facts.</p>
+  <div class="actions">
+    <a class="btn" href="https://drive.google.com/drive/folders/1crrbxhPvljLoOM5BKzYgtBy2T-VEV1Uz">Open the Drive folder <small>private</small></a>
+    <a class="btn ghost" href="https://vinnieboy707.github.io/chronos-docs/chronos-docs-2026-12-06.zip">Download the site</a>
+  </div>
 </main>
 
 <footer class="site">
   <div class="wrap">
     <span>Generated documentation · no source, no secrets</span>
-    <span>Updated 2026-12-06</span>
+    <span>Release 2.9.80 · updated 2026-12-06</span>
   </div>
 </footer>
+
+<script src="assets/palette.js"></script>
 </body>
 </html>

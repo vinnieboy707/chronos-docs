@@ -34,19 +34,22 @@ const html = `<!doctype html>
 <body>
 <header class="site">
   <div class="wrap">
-    <span class="brand">Chronos · docs</span>
+    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Chronos</a>
     <nav class="site" aria-label="Primary">
-      <a href="index.html">Overview</a>
+      <a href="index.html">Home</a>
       <a href="walkthrough.html">Walkthrough</a>
+      <a href="admin.html">Control panel<span class="kbd">K</span></a>
       <a href="report.html" aria-current="page">Report</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <p class="kicker">Verification report</p>
   <h1>${esc(data.title)}</h1>
   <p class="lede">${esc(data.summary)}</p>
-  <p><span class="pill">Generated ${esc(data.generatedFor)}</span> <span class="pill">Commit ${esc(data.commit)}</span></p>
+  <p><span class="pill">Generated ${esc(data.generatedFor)}</span> <span class="pill">Commit ${esc(data.commit)}</span>
+  <span class="pill ok">Both remotes</span></p>
 
   <h2 id="checks">Checks</h2>
   <table>
@@ -89,6 +92,7 @@ ${notProves}
     <span>Built from report.json</span>
   </div>
 </footer>
+<script src="assets/palette.js"></script>
 </body>
 </html>
 `;

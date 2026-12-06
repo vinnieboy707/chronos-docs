@@ -10,10 +10,11 @@
 <body>
 <header class="site">
   <div class="wrap">
-    <span class="brand">Chronos · docs</span>
+    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>Chronos</a>
     <nav class="site" aria-label="Primary">
-      <a href="index.html">Overview</a>
+      <a href="index.html">Home</a>
       <a href="walkthrough.html" aria-current="page">Walkthrough</a>
+      <a href="admin.html">Control panel<span class="kbd">K</span></a>
       <a href="report.html">Report</a>
     </nav>
   </div>
@@ -31,7 +32,8 @@
 </div>
 
 <main class="wrap">
-  <h1>From an empty device to a green gate</h1>
+  <p class="kicker">Onboarding · 8 steps</p>
+  <h1>From an empty device to a <em>green gate</em>.</h1>
   <p class="lede">Work top to bottom. Tick a step when the command it names has printed what the step says it should
   print; the tick is stored in this browser, so closing the tab does not lose the place. Nothing is sent anywhere.</p>
 
@@ -180,8 +182,10 @@ chronos seal --yes
 node tooling/triggers.mjs run commit
 git commit
 node tooling/triggers.mjs run push
-git push</code></pre>
-        <p>Done when <code>run push</code> reports the fresh gate passed and the tree unchanged while it ran.</p>
+git push
+node tooling/lib/verify-remote.mjs     # the only line allowed to say VERIFIED</code></pre>
+        <p>Done when <code>run push</code> reports the fresh gate passed and <code>verify-remote</code> prints
+        <code>VERIFIED</code>. A push that exits 0 without that word is not finished.</p>
       </div>
     </li>
 
@@ -200,6 +204,8 @@ git push</code></pre>
         <p>Done when the proof document names the newest commit and the same commit is on both remotes.</p>
         <ul>
           <li><a href="report.html">This site's verification report</a></li>
+          <li><a href="admin.html#status">Control panel — status at a glance</a></li>
+          <li><a href="https://drive.google.com/drive/folders/1crrbxhPvljLoOM5BKzYgtBy2T-VEV1Uz">Drive folder — run book and records</a></li>
         </ul>
       </div>
     </li>
@@ -220,6 +226,7 @@ git push</code></pre>
   </div>
 </footer>
 
+<script src="assets/palette.js"></script>
 <script src="assets/walkthrough.js"></script>
 </body>
 </html>
