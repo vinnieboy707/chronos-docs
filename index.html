@@ -42,11 +42,28 @@
   </section>
 
   <section class="strip" aria-label="Status at a glance">
-    <div class="stat"><div class="l">Release</div><div class="v">2.9.80</div><div class="d">sealed · 227 files + 7 libraries</div></div>
-    <div class="stat"><div class="l">Last push</div><div class="v">verified</div><div class="d">both remotes on one commit</div></div>
-    <div class="stat"><div class="l">Health checks</div><div class="v">3 of 5</div><div class="d">mail and mirror need you</div></div>
+    <div class="stat"><div class="l">Release</div><div class="v" id="g-release">2.9.80</div><div class="d" id="g-release-d">sealed archive</div></div>
+    <div class="stat"><div class="l">Commit</div><div class="v" id="g-commit">f98760d9</div><div class="d">both remotes</div></div>
+    <div class="stat"><div class="l">Checks passing</div><div class="v" id="g-health">4 of 8</div><div class="d" id="g-health-d">read in the control panel</div></div>
     <div class="stat"><div class="l">Pages</div><div class="v">live</div><div class="d">HTTPS · branch build</div></div>
   </section>
+  <script>
+  // One data file feeds every surface: this strip reads the same status.json the control panel does.
+  (async function () {
+    try {
+      const res = await fetch('status.json', { cache: 'no-store' });
+      if (!res.ok) return;
+      const s = await res.json();
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      set('g-release', s.release); set('g-commit', s.commit);
+      set('g-release-d', s.owner.name + ' · sealed');
+      const ok = s.checks.filter((c) => c.state === 'ok').length;
+      set('g-health', ok + ' of ' + s.checks.length);
+      const need = s.checks.filter((c) => c.state !== 'ok').map((c) => c.name.toLowerCase());
+      set('g-health-d', need.length ? need.slice(0, 3).join(' · ') + ' need you' : 'every check passes');
+    } catch (e) { /* the static values above stay as the fallback */ }
+  })();
+  </script>
 
   <h2>Four surfaces, one console</h2>
   <div class="grid three">
