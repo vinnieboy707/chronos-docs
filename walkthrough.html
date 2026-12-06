@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onboarding walkthrough · Chronos docs</title>
+<meta name="description" content="Eight steps from an empty device to a green gate. Progress is saved in this browser.">
+<link rel="stylesheet" href="assets/chronos.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <span class="brand">Chronos · docs</span>
+    <nav class="site" aria-label="Primary">
+      <a href="index.html">Overview</a>
+      <a href="walkthrough.html" aria-current="page">Walkthrough</a>
+      <a href="report.html">Report</a>
+    </nav>
+  </div>
+</header>
+
+<div class="progress">
+  <div class="wrap progress-row">
+    <span id="count" aria-live="polite">0 of 8 complete</span>
+    <div class="bar" role="progressbar" aria-labelledby="count" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
+      <span id="barfill"></span>
+    </div>
+    <button class="btn ghost" id="reset" type="button">Reset progress</button>
+    <button class="btn ghost" id="copy" type="button">Copy progress</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <h1>From an empty device to a green gate</h1>
+  <p class="lede">Work top to bottom. Tick a step when the command it names has printed what the step says it should
+  print; the tick is stored in this browser, so closing the tab does not lose the place. Nothing is sent anywhere.</p>
+
+  <ol class="steps" id="steps">
+
+    <li class="step" data-step="install" data-done="false">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h3>Install the console and read its seal</h3>
+          <span class="pill">Terminal</span>
+        </div>
+        <button class="step-toggle" type="button" aria-pressed="false">Mark done</button>
+      </div>
+      <div class="step-body">
+        <p>Get the private repository onto the device, then run the installer. It unpacks the sealed runtime and checks
+        every file against the seal before anything executes.</p>
+        <pre><code>sh install.sh
+chronos verify</code></pre>
+        <p>Done when <code>verify</code> prints that the code files and libraries match the seal, and exits 0.</p>
+        <ul>
+          <li><a href="https://github.com/vinnieboy707/chronos-console">Console repository</a> (private; sign in to open)</li>
+          <li><a href="https://github.com/vinnieboy707/chronos-console/releases">Releases</a></li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="step" data-step="env" data-done="false">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h3>Connect the console to its database</h3>
+          <span class="pill">Credentials</span>
+        </div>
+        <button class="step-toggle" type="button" aria-pressed="false">Mark done</button>
+      </div>
+      <div class="step-body">
+        <p>In <code>ingest/chronos-console/.env</code>, set <code>SUPABASE_URL</code> and
+        <code>SUPABASE_SERVICE_KEY</code>. This file is never committed: the gate refuses a push that contains it.</p>
+        <p>Done when the console can read the database without an error, and <code>git status</code> shows no change to
+        <code>.env</code>.</p>
+        <ul>
+          <li><a href="https://supabase.com/dashboard/project/_/settings/api">Project API settings</a> — copy the URL and the service key</li>
+          <li><a href="https://supabase.com/dashboard">Supabase dashboard</a></li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="step" data-step="vault" data-done="false">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div>
+          <h3>Put the email key where the database reads it</h3>
+          <span class="pill">Vault</span>
+        </div>
+        <button class="step-toggle" type="button" aria-pressed="false">Mark done</button>
+      </div>
+      <div class="step-body">
+        <p>The database sends mail itself, from a trigger that reads two secrets by these exact names. Storing the key
+        as an Edge Function secret is not enough: the SQL path cannot see it.</p>
+        <pre><code>select vault.create_secret('re_...', 'resend_api_key');
+select vault.create_secret('you@example.com', 'alert_email');</code></pre>
+        <p>Done when both statements succeed. If a secret already exists under another name, create the correctly
+        named one and delete the stray: Vault does not allow renaming.</p>
+        <ul>
+          <li><a href="https://supabase.com/dashboard/project/_/sql/new">SQL editor</a></li>
+          <li><a href="https://resend.com/api-keys">Resend API keys</a></li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="step" data-step="email" data-done="false">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">4</span>
+        <div>
+          <h3>Prove the email path, do not assume it</h3>
+          <span class="pill">Verification</span>
+        </div>
+        <button class="step-toggle" type="button" aria-pressed="false">Mark done</button>
+      </div>
+      <div class="step-body">
+        <p>Ask the database to send one message. A refusal is written to <code>email_log</code> with the reason, so the
+        table is the proof either way.</p>
+        <p>Done when the newest <code>email_log</code> row has <code>sent = true</code> and a <code>request_id</code>,
+        and the message has arrived.</p>
+        <ul>
+          <li><a href="https://resend.com/emails">Resend delivery log</a></li>
+          <li><a href="https://supabase.com/dashboard/project/_/editor">Table editor</a> — open <code>email_log</code></li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="step" data-step="publish" data-done="false">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">5</span>
+        <div>
+          <h3>Mirror the release</h3>
+          <span class="pill">Release</span>
+        </div>
+        <button class="step-toggle" type="button" aria-pressed="false">Mark done</button>
+      </div>
+      <div class="step-body">
+        <p>A release is only real when the mirror and the sealed archive agree. Publish from an approved device, then
+        check that the newest tag is the version the console reports.</p>
+        <pre><code>chronos publish</code></pre>
+        <p>Done when the newest release on both repositories matches <code>chronos version</code>.</p>
+        <ul>
+          <li><a href="https://github.com/vinnieboy707/chronos-console/releases">Releases — primary</a></li>
+          <li><a href="https://github.com/vinnieboy707/chronos-console-v2/releases">Releases — mirror</a></li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="step" data-step="engine" data-done="false">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">6</span>
+        <div>
+          <h3>Start the engine and watch it breathe</h3>
+          <span class="pill">Runtime</span>
+        </div>
+        <button class="step-toggle" type="button" aria-pressed="false">Mark done</button>
+      </div>
+      <div class="step-body">
+        <p>Start the engine, then confirm the two signs of life: a fresh <code>heartbeats</code> row and fresh
+        <code>agent_events</code> rows. Silence in either table means the engine is not actually running.</p>
+        <p>Done when both tables show a row newer than five minutes.</p>
+      </div>
+    </li>
+
+    <li class="step" data-step="gate" data-done="false">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">7</span>
+        <div>
+          <h3>Run the gate before every push</h3>
+          <span class="pill">Contract</span>
+        </div>
+        <button class="step-toggle" type="button" aria-pressed="false">Mark done</button>
+      </div>
+      <div class="step-body">
+        <p>The order is fixed, and skipping a moment is the defect the gate exists to catch:</p>
+        <pre><code>node tooling/triggers.mjs run prompt
+# work
+node tooling/triggers.mjs run last-edit
+node tooling/triggers.mjs run seal
+chronos seal --yes
+node tooling/triggers.mjs run commit
+git commit
+node tooling/triggers.mjs run push
+git push</code></pre>
+        <p>Done when <code>run push</code> reports the fresh gate passed and the tree unchanged while it ran.</p>
+      </div>
+    </li>
+
+    <li class="step" data-step="proof" data-done="false">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">8</span>
+        <div>
+          <h3>Keep the proof current</h3>
+          <span class="pill">Record</span>
+        </div>
+        <button class="step-toggle" type="button" aria-pressed="false">Mark done</button>
+      </div>
+      <div class="step-body">
+        <p>A green gate that nobody wrote down is a rumour. After a push, append the result to the proof document:
+        commit, timings, what changed, and what is still blocked.</p>
+        <p>Done when the proof document names the newest commit and the same commit is on both remotes.</p>
+        <ul>
+          <li><a href="report.html">This site's verification report</a></li>
+        </ul>
+      </div>
+    </li>
+
+  </ol>
+
+  <h2>How progress is stored</h2>
+  <p>Each tick is kept in this browser's local storage under <code>chronos.onboarding.v1</code>, with the time you
+  ticked it. It survives closing the tab, restarting the browser and coming back days later, and it never leaves your
+  device. Clearing site data or pressing <em>Reset progress</em> removes it. <em>Copy progress</em> puts a short JSON
+  summary on the clipboard so the state can be pasted into a note or a chat.</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Generated documentation · no source, no secrets</span>
+    <span>Progress stays in your browser</span>
+  </div>
+</footer>
+
+<script src="assets/walkthrough.js"></script>
+</body>
+</html>

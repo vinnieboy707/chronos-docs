@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chronos verification report · Chronos docs</title>
+<meta name="description" content="The sealed tree was verified against itself, the local gate passed, and continuous integration was diagnosed rather than assumed. Two claims are strong, one is blocked, and the block is not in this repository.">
+<link rel="stylesheet" href="assets/chronos.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <span class="brand">Chronos · docs</span>
+    <nav class="site" aria-label="Primary">
+      <a href="index.html">Overview</a>
+      <a href="walkthrough.html">Walkthrough</a>
+      <a href="report.html" aria-current="page">Report</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Chronos verification report</h1>
+  <p class="lede">The sealed tree was verified against itself, the local gate passed, and continuous integration was diagnosed rather than assumed. Two claims are strong, one is blocked, and the block is not in this repository.</p>
+  <p><span class="pill">Generated 2026-12-06</span> <span class="pill">Commit a14e15b1</span></p>
+
+  <h2 id="checks">Checks</h2>
+  <table>
+    <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead>
+    <tbody>
+        <tr>
+          <td>Push gate (fresh)</td>
+          <td><span class="pill ok">pass</span></td>
+          <td>137.2 s, tree identical before and after, release gate green</td>
+        </tr>
+        <tr>
+          <td>Seal trigger (syntax, vocabulary, docs, suite)</td>
+          <td><span class="pill ok">pass</span></td>
+          <td>suite 130.0 s, 0 open findings</td>
+        </tr>
+        <tr>
+          <td>Seal comparison</td>
+          <td><span class="pill ok">pass</span></td>
+          <td>227 code files + 7 libraries match the seal</td>
+        </tr>
+        <tr>
+          <td>Archive install proof</td>
+          <td><span class="pill ok">pass</span></td>
+          <td>archive extracts, library bundle unpacks, plain verify exits 0</td>
+        </tr>
+        <tr>
+          <td>Production dependency audit</td>
+          <td><span class="pill ok">pass</span></td>
+          <td>0 vulnerabilities</td>
+        </tr>
+        <tr>
+          <td>Pushed tree equals tested tree</td>
+          <td><span class="pill ok">pass</span></td>
+          <td>same tree object on local, primary and mirror; 628 files, 0 differing paths, 0 empty files</td>
+        </tr>
+        <tr>
+          <td>Continuous integration</td>
+          <td><span class="pill warn">blocked</span></td>
+          <td>every run ends in startup_failure with zero jobs, including a manual dispatch; account-level, not repository-level</td>
+        </tr>
+    </tbody>
+  </table>
+
+  <h2 id="deps">Dependency changes</h2>
+  <table>
+    <thead><tr><th scope="col">Package</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Note</th></tr></thead>
+    <tbody>
+        <tr>
+          <td><code>ws</code></td>
+          <td>8.23.0</td>
+          <td>8.23.1</td>
+          <td>also pinned in overrides</td>
+        </tr>
+        <tr>
+          <td><code>playwright</code></td>
+          <td>1.65.1</td>
+          <td>1.65.2</td>
+          <td>development</td>
+        </tr>
+        <tr>
+          <td><code>@nomicfoundation/edr</code></td>
+          <td>0.27.0</td>
+          <td>0.27.1</td>
+          <td>development</td>
+        </tr>
+        <tr>
+          <td><code>@supabase/supabase-js</code></td>
+          <td>2.119.2</td>
+          <td>2.120.0</td>
+          <td>tooling only</td>
+        </tr>
+        <tr>
+          <td><code>solc</code></td>
+          <td>0.8.24</td>
+          <td>held</td>
+          <td>the contract artifact hash gate was built with this version</td>
+        </tr>
+        <tr>
+          <td><code>@openzeppelin/contracts</code></td>
+          <td>5.4.0</td>
+          <td>held</td>
+          <td>a bump changes compiled bytecode and breaks the same gate</td>
+        </tr>
+    </tbody>
+  </table>
+
+  <h2 id="scope">What this report proves, and what it does not</h2>
+  <h3>It proves</h3>
+  <ul>
+      <li>The committed tree passed the local gates on the machine that pushed it, and the seal matches it.</li>
+      <li>The archive a device receives verifies after its library bundle is unpacked.</li>
+      <li>The tree on both remotes is byte-identical to the tree that was tested.</li>
+  </ul>
+  <h3>It does not prove</h3>
+  <ul>
+      <li>That continuous integration ran: it has never run on this account, so no CI result exists for any commit.</li>
+      <li>That the engine is producing fresh rows, or that mail is being delivered: both are runtime states, recorded separately.</li>
+      <li>That any third party reproduced the result on different hardware.</li>
+  </ul>
+
+  <div class="note"><strong>Why the integration row is blocked.</strong> Every workflow run on this account ends before a
+  job is created, so the repository is not the cause and no repository-side change can fix it. The evidence is recorded
+  in the private ledger; the report states the outcome instead of implying a green build that never happened.</div>
+
+  <h2>Regenerate this page</h2>
+  <p>This file is build output. Edit <code>report.json</code> and run:</p>
+  <pre><code>node scripts/build-report.mjs</code></pre>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Generated documentation · no source, no secrets</span>
+    <span>Built from report.json</span>
+  </div>
+</footer>
+</body>
+</html>
