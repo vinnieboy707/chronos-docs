@@ -29,7 +29,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(data.title)} · Chronos docs</title>
 <meta name="description" content="${esc(data.summary)}">
-<link rel="stylesheet" href="assets/chronos.css">
+<link rel="stylesheet" href="assets/chronos.css?v=3">
 </head>
 <body>
 <header class="site">
@@ -92,7 +92,7 @@ ${notProves}
     <span>Built from report.json</span>
   </div>
 </footer>
-<script src="assets/palette.js"></script>
+<script src="assets/palette.js?v=3"></script>
 </body>
 </html>
 `;

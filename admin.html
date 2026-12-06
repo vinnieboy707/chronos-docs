@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Control panel · Chronos</title>
 <meta name="description" content="Read-only control panel: status, key locations, dashboards and compliance for the Chronos console.">
-<link rel="stylesheet" href="assets/chronos.css">
+<link rel="stylesheet" href="assets/chronos.css?v=3">
 </head>
 <body>
 <header class="site">
@@ -118,7 +118,7 @@ select vault.create_secret('&lt;your email&gt;', 'alert_email');</code></pre>
   </div>
 </footer>
 
-<script src="assets/palette.js"></script>
+<script src="assets/palette.js?v=3"></script>
 <script>
 (async function () {
   const pill = (s) => `<span class="pill ${s === 'ok' ? 'ok' : s === 'warn' ? 'warn' : 'bad'}">${s === 'ok' ? 'pass' : s === 'warn' ? 'watch' : 'blocked'}</span>`;

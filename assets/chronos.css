@@ -26,10 +26,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
 header.site{position:sticky;top:0;z-index:40;background:rgba(7,11,18,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;gap:16px;min-height:68px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:19px;letter-spacing:.16em;text-transform:uppercase;border:0}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:19px;letter-spacing:.16em;text-transform:uppercase;border:0;flex:0 0 auto;white-space:nowrap}
 .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px rgba(201,165,96,.8)}
 nav.site{margin-left:auto;display:flex;gap:22px;font-size:13.5px;letter-spacing:.02em;flex-wrap:wrap}
-nav.site a{color:var(--muted);border:0}
+nav.site a{color:var(--muted);border:0;white-space:nowrap}
 nav.site a:hover{color:var(--ivory)}
 nav.site a[aria-current="page"]{color:var(--ivory)}
 nav.site a[aria-current="page"]::after{content:"";display:block;height:1px;background:var(--gold);margin-top:3px}
