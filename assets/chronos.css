@@ -25,10 +25,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 
 header.site{position:sticky;top:0;z-index:40;background:rgba(7,11,18,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-header.site .wrap{display:flex;align-items:center;gap:20px;height:68px}
+header.site .wrap{display:flex;align-items:center;gap:16px;min-height:68px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:19px;letter-spacing:.16em;text-transform:uppercase;border:0}
 .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px rgba(201,165,96,.8)}
-nav.site{margin-left:auto;display:flex;gap:26px;font-size:13.5px;letter-spacing:.02em}
+nav.site{margin-left:auto;display:flex;gap:22px;font-size:13.5px;letter-spacing:.02em;flex-wrap:wrap}
 nav.site a{color:var(--muted);border:0}
 nav.site a:hover{color:var(--ivory)}
 nav.site a[aria-current="page"]{color:var(--ivory)}
@@ -92,7 +92,7 @@ th{background:rgba(255,255,255,.03);font-size:11px;letter-spacing:.14em;text-tra
 tr:last-child td{border-bottom:0}
 
 code,pre{font-family:var(--mono)}
-code{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+code{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px;overflow-wrap:anywhere}
 pre{position:relative;background:#0a1018;border:1px solid var(--line);border-radius:var(--r-sm);padding:18px 20px;overflow:auto;font-size:13px;line-height:1.6}
 pre code{background:none;border:0;padding:0;font-size:13px}
 .copy{position:absolute;top:10px;right:10px;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;
@@ -155,5 +155,17 @@ footer.site .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-bet
 .palette-list li a:hover,.palette-list li a[data-active="true"]{background:rgba(201,165,96,.09)}
 .palette-list .sub{color:var(--faint);font-size:12px;margin-left:auto}
 .palette-empty{padding:16px 20px;color:var(--faint);font-size:13.5px}
+
+@media(max-width:740px){
+  nav.site{gap:14px;font-size:12.5px;letter-spacing:0;width:100%;margin-left:0;padding-bottom:6px}
+  nav.site a[aria-current="page"]::after{margin-top:2px}
+  .kbd{display:none!important}
+  header.site .wrap{min-height:0;padding-top:12px;padding-bottom:8px}
+  main{padding:48px 0 72px}
+  h1{font-size:clamp(30px,7.6vw,42px);max-width:none}
+  .hero-note{padding-left:14px;font-size:13.5px}
+  h2{margin-top:52px}
+  th,td{padding:10px 12px}
+}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
