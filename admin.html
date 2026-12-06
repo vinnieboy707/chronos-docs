@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Control panel · Chronos</title>
 <meta name="description" content="Read-only control panel: status, key locations, dashboards and compliance for the Chronos console.">
-<link rel="stylesheet" href="assets/chronos.css?v=3">
+<link rel="stylesheet" href="assets/chronos.css?v=4">
 </head>
 <body>
 <header class="site">
@@ -67,7 +67,7 @@ select vault.create_secret('&lt;your email&gt;', 'alert_email');</code></pre>
   <div class="grid two">
     <div class="panel">
       <h3>Dashboards</h3>
-      <ul class="links" id="links"><li>Loading…</li></ul>
+      <ul class="links" id="linklist"><li>Loading…</li></ul>
     </div>
     <div class="panel">
       <h3>Access and audit</h3>
@@ -118,7 +118,7 @@ select vault.create_secret('&lt;your email&gt;', 'alert_email');</code></pre>
   </div>
 </footer>
 
-<script src="assets/palette.js?v=3"></script>
+<script src="assets/palette.js?v=4"></script>
 <script>
 (async function () {
   const pill = (s) => `<span class="pill ${s === 'ok' ? 'ok' : s === 'warn' ? 'warn' : 'bad'}">${s === 'ok' ? 'pass' : s === 'warn' ? 'watch' : 'blocked'}</span>`;
@@ -140,7 +140,7 @@ select vault.create_secret('&lt;your email&gt;', 'alert_email');</code></pre>
     document.getElementById('keytable').innerHTML = s.keys.map((k) => `
       <tr><td><b>${k.name}</b></td><td><code>${k.where}</code></td><td>${k.what}</td><td style="color:var(--muted)">${k.note}</td></tr>`).join('');
 
-    document.getElementById('links').innerHTML = s.links.map((l) => `
+    document.getElementById('linklist').innerHTML = s.links.map((l) => `
       <li><a href="${l.url}">${l.label}</a><span class="where">${l.where}</span></li>`).join('');
   } catch (e) {
     document.getElementById('checks').innerHTML =

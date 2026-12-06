@@ -93,7 +93,7 @@ tr:last-child td{border-bottom:0}
 
 code,pre{font-family:var(--mono)}
 code{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px;overflow-wrap:anywhere}
-pre{position:relative;background:#0a1018;border:1px solid var(--line);border-radius:var(--r-sm);padding:18px 20px;overflow:auto;font-size:13px;line-height:1.6}
+pre{position:relative;max-width:100%;background:#0a1018;border:1px solid var(--line);border-radius:var(--r-sm);padding:18px 20px;overflow:auto;font-size:13px;line-height:1.6}
 pre code{background:none;border:0;padding:0;font-size:13px}
 .copy{position:absolute;top:10px;right:10px;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;
   color:var(--muted);background:rgba(255,255,255,.06);border:1px solid var(--line-strong);border-radius:6px;padding:4px 8px;cursor:pointer}
@@ -111,8 +111,8 @@ footer.site .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-bet
 .progress-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .bar{flex:1 1 240px;height:6px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden}
 .bar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a9834a,var(--gold));transition:width .3s ease}
-.steps{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:14px}
-.step{background:linear-gradient(180deg,rgba(255,255,255,.024),rgba(255,255,255,.006));
+.steps{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.step{min-width:0;background:linear-gradient(180deg,rgba(255,255,255,.024),rgba(255,255,255,.006));
   border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;transition:border-color .2s}
 .step[data-done="true"]{border-color:rgba(73,209,154,.35);background:linear-gradient(180deg,rgba(73,209,154,.07),rgba(255,255,255,.006))}
 .step-head{display:flex;gap:16px;align-items:flex-start}
@@ -166,6 +166,8 @@ footer.site .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-bet
   .hero-note{padding-left:14px;font-size:13.5px}
   h2{margin-top:52px}
   th,td{padding:10px 12px}
+  .panel{overflow-x:auto}
+  .panel>table{min-width:520px}
 }
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
