@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your personal onboarding steps · Chronos</title>
+<meta name="description" content="One persistent onboarding page for Chenzo's manual steps: one step at a time, exact copy buttons, saved on the device and in Supabase. No keys, no sends.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+<main class="sheet">
+  <p class="kicker">Chronos onboarding</p>
+  <h1 id="page-title">Your personal onboarding steps</h1>
+  <p class="lede" id="page-lede">One step at a time. Copy the exact text or command, then mark the step done.</p>
+
+  <section class="progress-card" aria-labelledby="progress-heading">
+    <h2 id="progress-heading" class="section-label">The progress right now</h2>
+    <div class="progress-row">
+      <strong id="step-count">Step 1 of 12</strong>
+      <span id="ready-count" class="muted"></span>
+    </div>
+    <div id="bar" class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" aria-label="Onboarding progress">
+      <span id="bar-fill"></span>
+    </div>
+    <p id="save-state" class="save-state" role="status" aria-live="polite"></p>
+  </section>
+
+  <article id="step-card" class="step-card" aria-live="polite"></article>
+
+  <nav class="step-nav" aria-label="Step navigation">
+    <button id="prev-btn" class="btn ghost" type="button">Show the previous step</button>
+    <button id="next-btn" class="btn ghost" type="button">Show the next step</button>
+  </nav>
+
+  <section class="overview" aria-labelledby="overview-heading">
+    <button id="overview-btn" class="btn ghost" type="button" aria-expanded="false" aria-controls="overview-list">Show every step state</button>
+    <h2 id="overview-heading" class="section-label">All steps at a glance</h2>
+    <ol id="overview-list" class="overview-list" hidden></ol>
+  </section>
+
+  <section class="notes" aria-labelledby="saves-heading">
+    <h2 id="saves-heading">What this page saves</h2>
+    <p>Done steps are saved in this browser's localStorage under <code>chronos.onboarding.steps.v1</code> and in the Supabase project cgahfflzotplqsanetbb, table <code>public.onboarding_progress</code>, keyed by the stable step id. A new device reads the same rows and shows those steps as done.</p>
+    <p>The page holds only the public Supabase publishable key. Row level security lets it read and mark onboarding steps done, and nothing else: no delete, no other table, no secret key, no wallet, no transaction.</p>
+
+    <h2 id="sources-heading">Where these facts came from</h2>
+    <ul id="sources-list" class="sources"></ul>
+
+    <p class="back-row"><a class="btn ghost" href="./">Back to command center</a></p>
+  </section>
+</main>
+<script src="onboarding-config.js"></script>
+<script src="onboarding-data.js"></script>
+<script src="onboarding.js"></script>
+</body>
+</html>
