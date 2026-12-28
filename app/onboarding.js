@@ -34,11 +34,17 @@
     return h;
   }
 
+  function errorText(status, body) {
+    var msg = '';
+    try { msg = JSON.parse(body).message || ''; } catch (e) { msg = ''; }
+    return 'HTTP ' + status + (msg ? ' ' + String(msg).slice(0, 80) : '');
+  }
+
   function remoteRead() {
     if (!C.supabaseUrl || !C.supabaseKey) return Promise.reject(new Error('Supabase settings missing from onboarding-config.js'));
-    var url = C.supabaseUrl.replace(/\/$/, '') + '/rest/v1/' + D.TABLE + '?select=step_id,done,updated_at';
+    var url = C.supabaseUrl.replace(/\/$/, '') + '/rest/v1/' + D.TABLE_PATH + '?select=step_id,done,updated_at';
     return fetch(url, { headers: supabaseHeaders({}), cache: 'no-store' }).then(function (res) {
-      if (!res.ok) return res.text().then(function (body) { throw new Error('HTTP ' + res.status + (body ? ' ' + body.slice(0, 120) : '')); });
+      if (!res.ok) return res.text().then(function (body) { throw new Error(errorText(res.status, body)); });
       return res.json();
     }).then(function (rows) {
       if (!Array.isArray(rows)) throw new Error('Supabase returned an unexpected body');
@@ -48,13 +54,13 @@
 
   function remoteWrite(stepId) {
     if (!C.supabaseUrl || !C.supabaseKey) return Promise.reject(new Error('Supabase settings missing from onboarding-config.js'));
-    var url = C.supabaseUrl.replace(/\/$/, '') + '/rest/v1/' + D.TABLE + '?on_conflict=step_id';
+    var url = C.supabaseUrl.replace(/\/$/, '') + '/rest/v1/' + D.TABLE_PATH + '?on_conflict=step_id';
     return fetch(url, {
       method: 'POST',
       headers: supabaseHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation' }),
       body: JSON.stringify({ step_id: stepId, done: true, device: deviceName(), updated_at: new Date().toISOString() })
     }).then(function (res) {
-      if (!res.ok) return res.text().then(function (body) { throw new Error('HTTP ' + res.status + (body ? ' ' + body.slice(0, 120) : '')); });
+      if (!res.ok) return res.text().then(function (body) { throw new Error(errorText(res.status, body)); });
       return res.json();
     }).then(function (rows) {
       var ok = Array.isArray(rows) && rows.some(function (r) { return r && r.step_id === stepId && r.done === true; });

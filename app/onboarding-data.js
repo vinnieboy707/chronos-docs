@@ -11,6 +11,8 @@
   const READ_AT_PT = '2026-12-27 5:34 PM PST';
   const STORAGE_KEY = 'chronos.onboarding.steps.v1';
   const TABLE = 'public.onboarding_progress';
+  // PostgREST path: the public schema is the default, so the REST URL must not repeat the schema.
+  const TABLE_PATH = 'onboarding_progress';
 
   // Every heading and button label on the page. Each one is 4 or 5 plain words (checked by the test).
   const UI = {
@@ -378,6 +380,7 @@
     READ_AT_PT: READ_AT_PT,
     STORAGE_KEY: STORAGE_KEY,
     TABLE: TABLE,
+    TABLE_PATH: TABLE_PATH,
     UI: UI,
     STEPS: STEPS,
     SOURCES: SOURCES,

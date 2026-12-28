@@ -22,6 +22,7 @@ body {
   margin: 0 auto;
   padding: 64px 56px 88px;
   background: #fff;
+  overflow-wrap: anywhere;
 }
 .kicker {
   margin: 0 0 8px;

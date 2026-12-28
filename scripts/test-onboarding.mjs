@@ -216,9 +216,11 @@ test('page files exist, the app page links to onboarding and no secret key is in
   assert.match(js, /copyWithFallback/, 'copy must use the clipboard helper');
   assert.match(js, /navigator:\s*window\.navigator/, 'copy must pass the browser navigator');
   assert.match(js, /selection|selectNodeContents/, 'fallback must select the visible text');
-  assert.match(js, /D\.TABLE/, 'page must write to the shared onboarding progress table name');
+  assert.match(js, /D\.TABLE_PATH/, 'page must use the PostgREST path without the schema prefix');
+  assert.ok(!/D\.TABLE\b/.test(js), 'page URLs must not put public. into the REST path (that gives public.public.onboarding_progress)');
   const dataJs = readFileSync(join(ROOT, 'app', 'onboarding-data.js'), 'utf8');
   assert.match(dataJs, /TABLE = 'public\.onboarding_progress'/, 'table name must be public.onboarding_progress');
+  assert.match(dataJs, /TABLE_PATH = 'onboarding_progress'/, 'REST path must be onboarding_progress');
   const cfgPath = join(ROOT, 'app', 'onboarding-config.js');
   assert.ok(existsSync(cfgPath), 'onboarding-config.js must exist');
   const cfg = readFileSync(cfgPath, 'utf8');
