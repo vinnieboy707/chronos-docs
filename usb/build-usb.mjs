@@ -175,9 +175,17 @@ export function validateManifest(manifest, { outDir = null } = {}) {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 
+// Build output and local files are never shipped, whatever a product's exclude list says.
+const BUILD_ARTIFACT_NAMES = new Set(['.git', 'node_modules', '__pycache__', '.next', 'coverage', '.DS_Store', 'next-env.d.ts']);
+function isBuildArtifact(rel) {
+  const parts = rel.split('/');
+  if (parts.some((x) => BUILD_ARTIFACT_NAMES.has(x))) return true;
+  return rel.endsWith('.tsbuildinfo');
+}
+
 function excluded(rel, excludes) {
   const parts = rel.split('/');
-  if (parts.some((x) => x === '.git' || x === 'node_modules' || x === '__pycache__')) return true;
+  if (isBuildArtifact(rel)) return true;
   for (const e of excludes || []) {
     if (e.startsWith('*.')) { if (rel.endsWith(e.slice(1))) return true; continue; }
     if (e.includes('*')) {

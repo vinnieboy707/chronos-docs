@@ -71,7 +71,7 @@
     if (!Object.keys(state.done).length) return;
     if (!window.confirm('Clear all saved progress in this browser?')) return;
     state = { done: {}, savedAt: null };
-    try { localStorage.removeItem(KEY); } catch (e) {}
+    try { localStorage.removeItem(KEY); } catch (e) { /* strict: storage may be disabled; progress is cleared in memory */ }
     render();
   });
 

@@ -58,8 +58,13 @@ from `deploy/centerapp/build.mjs`, keep that callout and link in `app/index.html
 
 ```sh
 node scripts/build-report.mjs
-node --test scripts/test-onboarding.mjs
+./check_all.sh        # every check: onboarding, docs, conformance, vocabulary, USB bundle
 ```
+
+Repo maps: [docs/COVERAGE_MAP.md](docs/COVERAGE_MAP.md) (every entry point, schema and workflow with its test or gap) and
+[docs/VOCABULARY.md](docs/VOCABULARY.md) (each term with its source, plain meaning and enforcing test).
+`scripts/conformance.mjs` reads the AGENTS.md rules and fails listing each broken rule ID.
+`node --test scripts/test-onboarding.mjs` runs only the onboarding tests.
 
 No dependencies, no network. `report.html` is committed so Pages can serve it without a build step.
 

@@ -1,9 +1,9 @@
 {
   "zip": "chenzo-usb.zip",
-  "zipBytes": 1655861,
-  "zipMB": 1.58,
-  "zipSha256": "c8219de8bf69015a846a1e85e70271d8e6f7e2e9951719537b862865617e8b49",
-  "entries": 593,
+  "zipBytes": 1601785,
+  "zipMB": 1.53,
+  "zipSha256": "63fa54bb3a9a34d89a6ee373710da41b1260698a845df2995e364e606acc96c0",
+  "entries": 592,
   "working": 5,
   "notReady": 11,
   "filesScanned": 588,

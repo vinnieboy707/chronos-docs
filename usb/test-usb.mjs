@@ -88,6 +88,38 @@ test('builder refuses to finish when a secret is in a copied product (no zip is 
   fs.rmSync(root, { recursive: true, force: true });
 });
 
+test('builder never copies build artifacts such as tsconfig.tsbuildinfo or next-env.d.ts', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'usb-build-artifacts-'));
+  const repos = path.join(root, 'repos');
+  fs.mkdirSync(path.join(repos, 'demo'), { recursive: true });
+  fs.writeFileSync(path.join(repos, 'demo', 'clean.txt'), 'a clean shipped file\n');
+  fs.writeFileSync(path.join(repos, 'demo', 'tsconfig.tsbuildinfo'), '{"build":true}\n');
+  fs.writeFileSync(path.join(repos, 'demo', 'next-env.d.ts'), '/// <reference types="next" />\n');
+  const usbDir = path.join(root, 'usb');
+  fs.mkdirSync(usbDir, { recursive: true });
+  fs.writeFileSync(path.join(usbDir, 'products.json'), JSON.stringify({
+    date: '2026-12-31', name: 'test', archive: 'test-usb.zip',
+    links: { index: 'x', archivePages: 'x', archiveRelease: 'x' },
+    paidApi: { name: 'n', purpose: 'p', status: 'partial', baseUrl: 'x', checkout: 'x', quickstart: 'x', repo: 'x', live: [], pricing: [], endpoints: [], auth: 'a', envNames: [], missing: [] },
+    products: [{
+      id: 'demo', name: 'Demo', repo: 'vinnieboy707/demo', purpose: 'A product used only to prove build artifacts are never copied into the archive.', copy: { from: 'demo', to: 'demo', exclude: [] },
+      checks: [{ label: 'trivial', cwd: 'demo', cmd: 'true' }], deployed: false, links: [], run: [],
+      notReady: { why: 'x', needs: [], observed: [] },
+    }],
+  }));
+  const outDir = path.join(root, 'out');
+  const { manifest } = buildUsb({ reposDir: repos, outDir, usbDir });
+  const shipped = path.join(outDir, 'works', 'demo');
+  assert.ok(fs.existsSync(path.join(shipped, 'clean.txt')), 'clean file must be copied');
+  assert.equal(fs.existsSync(path.join(shipped, 'tsconfig.tsbuildinfo')), false, 'tsconfig.tsbuildinfo must not be copied');
+  assert.equal(fs.existsSync(path.join(shipped, 'next-env.d.ts')), false, 'next-env.d.ts must not be copied');
+  const entries = USB_TEST_HOOKS.zipEntries(path.join(outDir, manifest.archive));
+  assert.ok(entries.includes('works/demo/clean.txt'));
+  assert.ok(!entries.some((e) => e.endsWith('.tsbuildinfo')), 'zip must hold no tsbuildinfo');
+  assert.ok(!entries.some((e) => e.endsWith('next-env.d.ts')), 'zip must hold no next-env.d.ts');
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
 // --- Real bundle checks -----------------------------------------------------
 const manifestPath = path.join(OUT, 'manifest.json');
 if (!fs.existsSync(manifestPath)) {
