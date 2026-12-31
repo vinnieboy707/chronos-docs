@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aave Health Feed — pricing and API docs</title>
+<meta name="description" content="Live Aave V3 account health for a 97-account Ethereum mainnet watchlist. Free tier: 100 calls a day. Paid: $29 a month for up to 300,000 calls a month.">
+<link rel="canonical" href="https://vinnieboy707.github.io/chronos-docs/aave-health/">
+<style>
+  :root { --ink:#111; --muted:#555; --line:#ddd; --bg:#fff; --soft:#f6f7f9; --accent:#0b57d0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+  a { color:var(--accent); }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  header { border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding-top:14px; padding-bottom:14px; }
+  .brand { font-weight:700; text-decoration:none; color:var(--ink); }
+  nav a { margin-left:16px; text-decoration:none; }
+  h1 { font-size:2rem; line-height:1.2; margin:28px 0 10px; }
+  h2 { font-size:1.25rem; margin:34px 0 10px; }
+  p { margin:10px 0; }
+  .lede { font-size:1.125rem; color:var(--muted); max-width:70ch; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 6px; }
+  .btn { display:inline-block; padding:10px 16px; border:1px solid var(--accent); border-radius:8px; text-decoration:none; font-weight:600; }
+  .btn.primary { background:var(--accent); color:#fff; }
+  code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  code { background:var(--soft); padding:2px 5px; border-radius:4px; font-size:.9em; }
+  pre { background:#111; color:#f4f4f4; padding:14px; border-radius:8px; overflow-x:auto; font-size:.9rem; }
+  pre code { background:transparent; padding:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 4px; font-size:.95rem; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--soft); }
+  .note { background:var(--soft); border-left:4px solid var(--accent); padding:12px 14px; margin:16px 0; }
+  ul { padding-left:22px; }
+  footer { margin-top:44px; padding:22px 0 36px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+  @media (max-width:600px) { h1 { font-size:1.65rem; } nav a { margin-left:0; margin-right:12px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://vinnieboy707.github.io/chronos-docs/">Chronos Docs</a>
+    <nav aria-label="Page links">
+      <a href="#pricing">Pricing</a>
+      <a href="#quickstart">Quickstart</a>
+      <a href="#endpoints">Endpoints</a>
+      <a href="https://aave-health-api.chronos707.workers.dev/openapi.json">OpenAPI</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Aave Health Feed</h1>
+  <p class="lede">Live Aave V3 account health for a 97-account Ethereum mainnet watchlist. Each call returns health factor, total debt, total collateral, liquidation threshold and the nominal 5% liquidation bonus, read at one pinned block.</p>
+
+  <div class="actions">
+    <a class="btn primary" href="https://aave-health-api.chronos707.workers.dev/">Open the API and get a free key</a>
+    <a class="btn" href="https://aave-health-api.chronos707.workers.dev/docs">Full API reference</a>
+  </div>
+
+  <div class="note">
+    <strong>Scope:</strong> Ethereum mainnet only. The watchlist has 97 borrower accounts with at least $100,000 of debt and a health factor at or below 1.10 at the last scout run. Base and Arbitrum One had 0 qualifying accounts at the December 20, 2026 scan, so this feed has no Base or Arbitrum accounts to serve today.
+  </div>
+
+  <h2 id="what">What each response gives you</h2>
+  <ul>
+    <li><code>healthFactor</code> and <code>healthFactorRaw</code> — exact values with 18 decimals. Below 1.000000000000000000 means the position can be liquidated.</li>
+    <li><code>totalDebtUsd</code> and <code>totalCollateralUsd</code> — US dollars with 8 decimals, as the Aave Pool returns them.</li>
+    <li><code>liquidationThresholdBps</code> — weighted liquidation threshold in basis points. 9500 means 95.00%.</li>
+    <li><code>liquidationBonusBps</code> and <code>bonusUsd</code> — nominal 5% watch bonus and that bonus in dollars with 10 decimals.</li>
+    <li><code>belowOne</code> and <code>hot</code> — true when health is below 1.00, and true when health is at or below 1.02.</li>
+    <li><code>block</code>, <code>readAt</code> and <code>readAtCalifornia</code> — the pinned block and when it was read.</li>
+  </ul>
+  <p>Data comes from the Aave V3 Pool on Ethereum mainnet through Multicall3 with <code>getUserAccountData</code> for every account in the watchlist. A failed read returns HTTP 503 and no numbers. The API never returns zero, a default or an old value as fresh. Successful reads are cached at the edge for 12 seconds, about one block.</p>
+
+  <h2 id="pricing">Pricing</h2>
+  <table>
+    <thead><tr><th>Plan</th><th>Price</th><th>Limit</th><th>How to get it</th></tr></thead>
+    <tbody>
+      <tr><td>Free</td><td>$0</td><td>100 calls a day</td><td><code>POST /v1/keys/free</code>. No card, no sign-up. The key is shown once.</td></tr>
+      <tr><td>Paid</td><td>$29 a month</td><td>Up to 300,000 calls a month (10,000 calls a day)</td><td>Through <a href="https://api.market/store/chronos707">API.market</a>, or a direct paid key issued after payment is confirmed.</td></tr>
+    </tbody>
+  </table>
+  <p>All traffic together is capped at 100,000 metered calls a day. Limits reset at 00:00 UTC (16:00 Pacific Standard Time in winter). A cache hit still counts as one call. An address outside the watchlist returns 404 and costs no call.</p>
+
+  <h2 id="quickstart">Quickstart</h2>
+  <pre><code># 1. Get a free key (100 calls a day, no card)
+curl -X POST https://aave-health-api.chronos707.workers.dev/v1/keys/free
+
+# 2. Read the live feed
+curl -H "X-API-Key: YOUR_KEY" \
+  https://aave-health-api.chronos707.workers.dev/v1/health
+
+# 3. Read one watched account
+curl -H "X-API-Key: YOUR_KEY" \
+  https://aave-health-api.chronos707.workers.dev/v1/health/0x19647b0e6f6e3776378dac18047148d324472e02</code></pre>
+  <p>Send the key in the <code>X-API-Key</code> header. <code>Authorization: Bearer YOUR_KEY</code> also works. On API.market, call the product URL shown on the listing and send your API.market key; calls are metered by the API.market plan.</p>
+
+  <h2 id="endpoints">Endpoints</h2>
+  <table>
+    <thead><tr><th>Method and path</th><th>What it does</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr><td><code>GET /v1/health</code></td><td>Every watched account that has debt, lowest health factor first, read at one pinned block.</td><td>1 call</td></tr>
+      <tr><td><code>GET /v1/health/{address}</code></td><td>One account from the 97-account watchlist. Case does not matter. 404 outside the watchlist.</td><td>1 call on hit, 0 on 404</td></tr>
+      <tr><td><code>POST /v1/keys/free</code></td><td>Issue a free key with 100 calls a day.</td><td>0</td></tr>
+      <tr><td><code>GET /v1/usage</code></td><td>Check your key's daily usage.</td><td>0</td></tr>
+    </tbody>
+  </table>
+  <p>Every metered response carries <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>, <code>X-RateLimit-Reset</code> and <code>X-RateLimit-Day</code>.</p>
+
+  <h2>Errors</h2>
+  <p>Errors use <code>{"error":{"code":"...","message":"..."}}</code> with plain words. Common codes: <code>INVALID_ADDRESS</code> (400), <code>MISSING_API_KEY</code> / <code>INVALID_API_KEY</code> / <code>KEY_REVOKED</code> (401), <code>ACCOUNT_NOT_IN_WATCHLIST</code> (404), <code>PLAN_DAILY_LIMIT</code> (429), <code>GLOBAL_DAILY_CAP</code> / <code>UPSTREAM_READ_FAILED</code> / <code>UPSTREAM_DECODE_FAILED</code> / <code>METERING_UNAVAILABLE</code> (503).</p>
+
+  <h2>Terms and data limits</h2>
+  <p>This is market data, not financial advice. Health is a point-in-time read at one block and does not predict future health. The bonus is the nominal 5% watch bonus, not a per-collateral quote. The feed covers Ethereum mainnet only. A failed read is refused, never reported as zero.</p>
+
+  <h2>Links</h2>
+  <ul>
+    <li><a href="https://aave-health-api.chronos707.workers.dev/">Product page and free key</a></li>
+    <li><a href="https://aave-health-api.chronos707.workers.dev/docs">Full API docs</a></li>
+    <li><a href="https://aave-health-api.chronos707.workers.dev/openapi.json">OpenAPI 3.1 file</a></li>
+    <li><a href="https://api.market/store/chronos707">API.market store</a></li>
+  </ul>
+</main>
+
+<footer>
+  <div class="wrap">Chronos707 · Aave Health Feed pricing and docs · Page last checked 2026-12-31 (California time).</div>
+</footer>
+</body>
+</html>
