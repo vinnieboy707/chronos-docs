@@ -1,0 +1,500 @@
+{
+  "date": "2026-12-31",
+  "name": "Chenzo's USB drive",
+  "archive": "chenzo-usb.zip",
+  "maxZipMB": 24,
+  "links": {
+    "index": "https://vinnieboy707.github.io/chronos-docs/usb/out/INDEX.html",
+    "archivePages": "https://vinnieboy707.github.io/chronos-docs/usb/out/chenzo-usb.zip",
+    "archiveRelease": "https://github.com/vinnieboy707/chronos-docs/releases/download/usb-2026-12-31/chenzo-usb.zip",
+    "releasePage": "https://github.com/vinnieboy707/chronos-docs/releases/tag/usb-2026-12-31",
+    "scriptRepo": "https://github.com/vinnieboy707/chronos-docs/tree/main/usb"
+  },
+  "secretAllowlist": [
+    {
+      "path": "honeycomb-mcp-server/tests/test_cell_log.py",
+      "rule": "jwt",
+      "why": "Redaction test fixture named FAKE_BEARER in tests/test_cell_log.py (synthetic token used to prove logs redact JWTs). File header: 'Fake values. Nothing here is a key'."
+    },
+    {
+      "path": "honeycomb-mcp-server/tests/test_cell_log.py",
+      "rule": "openai-anthropic-key",
+      "why": "Synthetic FAKE_SK string in tests/test_cell_log.py (redaction test). Not a live credential."
+    },
+    {
+      "path": "honeycomb-mcp-server/tests/test_cell_log.py",
+      "rule": "private-key-block",
+      "why": "Synthetic FAKE_PEM block in tests/test_cell_log.py whose body is the word fake repeated; redaction test. Not a real key."
+    },
+    {
+      "path": "honeycomb-mcp-server/tests/test_envfile.py",
+      "rule": "hard-coded-credential",
+      "why": "Synthetic test constant SECRET = \"secret-token-value-9876\" in tests/test_envfile.py used to test .env parsing. Not a real credential."
+    }
+  ],
+  "paidApi": {
+    "id": "chronos-api-product",
+    "name": "Chronos Unified Public Records API",
+    "purpose": "A paid web API that sells California county parcel and book records (Mendocino, Sonoma, Lake) for USDC on Arbitrum One.",
+    "status": "partial",
+    "baseUrl": "https://little-harborbird-367.fly.dev",
+    "checkout": "https://little-harborbird-367.fly.dev/checkout",
+    "quickstart": "https://gist.github.com/vinnieboy707/824188b905ab9c0f7892d16dd05a5f19",
+    "live": [
+      { "label": "Checkout page", "url": "https://little-harborbird-367.fly.dev/checkout", "result": "HTTP 200 on 2026-12-31" },
+      { "label": "Capabilities", "url": "https://little-harborbird-367.fly.dev/v1/capabilities", "result": "HTTP 200 on 2026-12-31" },
+      { "label": "Books without a key", "url": "https://little-harborbird-367.fly.dev/v1/books/mendocino", "result": "HTTP 401 Missing X-API-Key header (auth gate answers) on 2026-12-31" }
+    ],
+    "pricing": [
+      { "item": "Credits", "value": "100 credits per 1 USDC (CREDITS_PER_DOLLAR=100 in fly.toml)" },
+      { "item": "Minimum purchase", "value": "10 USDC (MIN_USDC_AMOUNT=10.0)" },
+      { "item": "Payment", "value": "USDC on Arbitrum One via a checkout page; payment is confirmed by a signed webhook or a direct on-chain RPC check" }
+    ],
+    "endpoints": [
+      { "method": "GET", "path": "/v1/capabilities", "credits": 0, "what": "Service capabilities, read-only (also at /.well-known/chronos-capabilities.json)" },
+      { "method": "GET", "path": "/v1/health", "credits": 0, "what": "Health check" },
+      { "method": "GET", "path": "/v1/books/{county}", "credits": 1, "what": "List assessor books for a county (about $0.01)" },
+      { "method": "GET", "path": "/v1/dossier/parcel", "credits": 5, "what": "Full parcel dossier at maximum detail (about $0.05)" },
+      { "method": "GET", "path": "/v1/books/{county}/{book}", "credits": 10, "what": "Full parcel/book records for one book (about $0.10)" },
+      { "method": "POST", "path": "/v1/billing/crypto/checkout", "credits": 0, "what": "Create a USDC deposit address (CryptAPI forwarding address)" },
+      { "method": "GET/POST", "path": "/v1/webhooks/cryptapi", "credits": 0, "what": "Payment callback; mints an API key when payment is confirmed" },
+      { "method": "POST", "path": "/v1/billing/crypto/verify", "credits": 0, "what": "Direct on-chain payment check through JSON-RPC" }
+    ],
+    "auth": "Every data endpoint needs the header X-API-Key. A missing key gets HTTP 401; an empty balance gets HTTP 402.",
+    "envNames": [
+      "CRYPTO_WALLET_ADDRESS",
+      "CRYPTAPI_WEBHOOK_TOKEN",
+      "PUBLIC_BASE_URL",
+      "BILLING_DB_PATH",
+      "RPC_URL",
+      "USDC_CONTRACT",
+      "CRYPTAPI_COIN",
+      "MIN_USDC_AMOUNT"
+    ],
+    "missing": [
+      "No test suite exists in the repo.",
+      "The parcel SQLite database the data endpoints query (/data/real_estate_master.db) is not in the repo.",
+      "Owner env values must be set in Fly.io: CRYPTO_WALLET_ADDRESS and CRYPTAPI_WEBHOOK_TOKEN (values never go in this archive).",
+      "A decision on final price and the paid API key is Chenzo's."
+    ],
+    "repo": "https://github.com/vinnieboy707/chronos-api-product"
+  },
+  "products": [
+    {
+      "id": "command-board",
+      "name": "Command Board",
+      "repo": "vinnieboy707/command-board",
+      "repoUrl": "https://github.com/vinnieboy707/command-board",
+      "purpose": "Chenzo's command board: static web pages that show whether the stack is running 24/7, which blockers stop it, live Aave accounts read straight from Base, gas, contract state and the money held.",
+      "copy": { "from": "command-board", "to": "command-board", "exclude": [] },
+      "checks": [
+        { "label": "site gate (node check.js)", "cwd": "command-board", "cmd": "node check.js" },
+        { "label": "page logic tests (node test/loop-health.test.js)", "cwd": "command-board", "cmd": "node test/loop-health.test.js" }
+      ],
+      "deployed": true,
+      "links": [
+        { "label": "Command board (live)", "url": "https://vinnieboy707.github.io/command-board/" },
+        { "label": "Live hunt page (live)", "url": "https://vinnieboy707.github.io/command-board/live.html" }
+      ],
+      "run": [
+        "Open works/command-board/index.html in any browser (double-click the file). It needs no server and no install.",
+        "Open works/command-board/live.html for the Aave hunt page.",
+        "The loop-health panel needs the owner sign-in; the chain and Aave reads work without it."
+      ],
+      "notes": "The gate scans every tracked file for secret-like strings. READINESS.md line 44 was reworded on 2026-12-31 because it spelled out the scanner's own pattern names; the scanner was not changed.",
+      "notReady": {
+        "why": "One of the two checks exited non-zero.",
+        "needs": [],
+        "observed": []
+      }
+    },
+    {
+      "id": "chronos-docs",
+      "name": "Chronos Docs",
+      "repo": "vinnieboy707/chronos-docs",
+      "repoUrl": "https://github.com/vinnieboy707/chronos-docs",
+      "purpose": "The public, no-login docs site for Chronos: an overview, generated reports, a walkthrough, and the onboarding page that saves setup progress for the phone console. It also hosts this USB download.",
+      "copy": {
+        "from": "chronos-docs",
+        "to": "chronos-docs",
+        "exclude": ["usb", ".git", "chronos-docs-2026-12-06.zip"]
+      },
+      "checks": [
+        { "label": "onboarding and report tests (node scripts/test-onboarding.mjs)", "cwd": "chronos-docs", "cmd": "node scripts/test-onboarding.mjs" }
+      ],
+      "deployed": true,
+      "links": [
+        { "label": "Docs site (live)", "url": "https://vinnieboy707.github.io/chronos-docs/" },
+        { "label": "Console web app / onboarding (live)", "url": "https://vinnieboy707.github.io/chronos-docs/app/" },
+        { "label": "Generated report (live)", "url": "https://vinnieboy707.github.io/chronos-docs/report.html" }
+      ],
+      "run": [
+        "Open works/chronos-docs/index.html in any browser. No build step.",
+        "The onboarding page is works/chronos-docs/app/onboarding.html.",
+        "Live version: https://vinnieboy707.github.io/chronos-docs/"
+      ],
+      "notes": "The onboarding page holds only the Supabase publishable (public browser) key, as its README says.",
+      "notReady": { "why": "The check exited non-zero.", "needs": [], "observed": [] }
+    },
+    {
+      "id": "honeycomb-mcp-server",
+      "name": "Honeycomb MCP Server + Cloud Relay",
+      "repo": "vinnieboy707/honeycomb-mcp-server",
+      "repoUrl": "https://github.com/vinnieboy707/honeycomb-mcp-server",
+      "purpose": "The Honeycomb MCP server and Cloudflare relay worker. The MCP server gives AI agents on the phone and LAN the Honeycomb tools over one local address; the relay worker gives the system fixed HTTP routes and a scheduled cron relay reachable from anywhere.",
+      "copy": {
+        "from": "honeycomb-mcp-server",
+        "to": "honeycomb-mcp-server",
+        "exclude": [".git", "node_modules", "__pycache__"]
+      },
+      "checks": [
+        { "label": "Python unit tests (python3 -X dev -W error -m unittest discover -s tests)", "cwd": "honeycomb-mcp-server", "cmd": "python3 -X dev -W error -m unittest discover -s tests" },
+        { "label": "Relay worker tests (node --test test/*.test.mjs)", "cwd": "honeycomb-mcp-server/relay-worker", "cmd": "node --test --test-timeout=60000 test/*.test.mjs" }
+      ],
+      "deployed": true,
+      "links": [
+        { "label": "Relay health (live)", "url": "https://honeycomb-relay.chronos707.workers.dev/health" },
+        { "label": "Relay root (live, needs a token)", "url": "https://honeycomb-relay.chronos707.workers.dev/" }
+      ],
+      "run": [
+        "Needs Python 3 (standard library only) or Node.js 22 for the relay worker.",
+        "cd works/honeycomb-mcp-server",
+        "python3 honeycomb_mcp_server.py --hybrid 8080",
+        "Open http://127.0.0.1:8080/ui; MCP endpoint: POST http://127.0.0.1:8080/mcp",
+        "Live relay: https://honeycomb-relay.chronos707.workers.dev/health returns {\"ok\":true}"
+      ],
+      "notes": "Relay /health answered HTTP 200 {\"ok\":true} on 2026-12-31; / and /keeper answered 401 without a token, as designed. The repo's own docs/RELAY-LIVE-VS-MAIN.md records that 3 keeper routes answered 404 at 2026-12-17; that was not rechecked here.",
+      "notReady": { "why": "A check exited non-zero.", "needs": [], "observed": [] }
+    },
+    {
+      "id": "honeycomb-research",
+      "name": "Honeycomb Research Loop",
+      "repo": "vinnieboy707/honeycomb-research",
+      "repoUrl": "https://github.com/vinnieboy707/honeycomb-research",
+      "purpose": "A research loop that reads free public chain data and protocol documents, builds flash-loan plans, simulates each plan on real Base data, and keeps only plans that still make money after fees. It never signs, sends, deploys or holds wallet keys.",
+      "copy": {
+        "from": "honeycomb-research",
+        "to": "honeycomb-research",
+        "exclude": [".git", "node_modules", "data"]
+      },
+      "checks": [
+        { "label": "research test suite (node scripts/test-run.js)", "cwd": "honeycomb-research", "cmd": "node scripts/test-run.js" }
+      ],
+      "deployed": false,
+      "links": [],
+      "run": [
+        "Needs Node.js 22.13 or newer.",
+        "cd works/honeycomb-research",
+        "node src/cli.js init      # build the fact registry and the first report",
+        "node src/cli.js cycle     # one research cycle against free public Base RPC",
+        "node src/cli.js report && node src/cli.js serve   # read the report in a browser"
+      ],
+      "notes": "Built to run on the owner's server (vdizzle) under a 15-minute systemd timer (deploy/honeycomb-research.service). That live service was not checked from here; there is no public URL.",
+      "notReady": { "why": "The check exited non-zero.", "needs": [], "observed": [] }
+    },
+    {
+      "id": "secretary-app",
+      "name": "Secretary",
+      "repo": "vinnieboy707/secretary-app",
+      "repoUrl": "https://github.com/vinnieboy707/secretary-app",
+      "purpose": "A private, hosted secretary for bills, trials, grants, money and paperwork: it guides repeating loops, puts them on a calendar with alarms, fills PDF and Word forms from an encrypted vault, tracks money, and sends phone reminders.",
+      "copy": {
+        "from": "secretary-app",
+        "to": "secretary-app",
+        "exclude": [".git", "node_modules", ".next", "coverage"]
+      },
+      "checks": [
+        { "label": "type check (npm run typecheck)", "cwd": "secretary-app", "cmd": "npm run typecheck" },
+        { "label": "Vitest suite (npm test)", "cwd": "secretary-app", "cmd": "npm test" }
+      ],
+      "deployed": false,
+      "links": [],
+      "run": [
+        "Needs Node.js 20+ and a Supabase project (see the repo README, step 'Setup (owner)').",
+        "cd works/secretary-app",
+        "npm ci",
+        "cp .env.example .env.local   # fill the public Supabase values",
+        "npm run dev                  # open http://localhost:3000"
+      ],
+      "notes": "Checks ran in a checkout that already had node_modules from npm ci. Not deployed: secretary-app.vercel.app serves an unrelated Vite starter page, so it is not this app.",
+      "notReady": {
+        "why": "A check exited non-zero.",
+        "needs": [
+          "A Vercel project for the app.",
+          "A Supabase project with supabase/migrations/0001_secretary_core.sql applied.",
+          "Env values from .env.example (Supabase URL, publishable key, VAPID keys, cron secret hash).",
+          "Chenzo's sign-in address on the allowlist."
+        ],
+        "observed": []
+      }
+    },
+    {
+      "id": "aave-keeper-base",
+      "name": "Aave Liquidation Keeper",
+      "repo": "vinnieboy707/aave-keeper-base",
+      "repoUrl": "https://github.com/vinnieboy707/aave-keeper-base",
+      "purpose": "An automatic keeper for Aave loans on Ethereum mainnet and Base. When a loan falls below the safe line, it repays part of the loan and takes the small liquidation bonus, only when profit is bigger than all costs and every safety rule allows it.",
+      "status": "partial",
+      "deployed": true,
+      "links": [
+        { "label": "Repository", "url": "https://github.com/vinnieboy707/aave-keeper-base" }
+      ],
+      "notReady": {
+        "why": "Core checks pass, but the repo's full test suite fails its own rule check and did not finish inside the 280 s window.",
+        "observed": [
+          "PASS: npm run brain:typecheck exit 0.",
+          "PASS: npm run brain:test 142 passed, 0 failed, exit 0.",
+          "PASS: npm run test:relay 23 passed, 0 failed, exit 0.",
+          "FAIL: npm test reached 'the clean fixture and this repository pass check-agent-rules' and failed; node scripts/check-agent-rules.mjs exits 1 with 5 failures: docs/skills/CLOUD-RESOURCES.md here differs from honeycomb, honeycomb-cells, honeycomb-mcp-server, chronos-console and chronos-arb-contracts. The full suite was stopped by the 280 s time limit before its summary."
+        ],
+        "needs": [
+          "Sync docs/skills/CLOUD-RESOURCES.md across the six sibling repos, then rerun npm test to a green summary.",
+          "The live keeper runs on Chenzo's phone (Base contract 0x112099031934f552A4e97c25E7F1746b02e89d91); it cannot be verified from a fresh clone."
+        ]
+      }
+    },
+    {
+      "id": "chronos-console-v2",
+      "name": "Chronos Console v2",
+      "repo": "vinnieboy707/chronos-console-v2",
+      "repoUrl": "https://github.com/vinnieboy707/chronos-console-v2",
+      "purpose": "The Chronos arbitrage console for Arbitrum One: finds flash-loan price loops across twelve venues, shadow-tests the exact contract call, and sends only when Chenzo's rules pass. Also holds the one-page site and the public docs app.",
+      "status": "partial",
+      "deployed": true,
+      "links": [
+        { "label": "One-page site (live)", "url": "https://chronos-arbitrum-flash-loan-arbitrage-oet5ct.freebuff.site" },
+        { "label": "Command center (live)", "url": "https://vinnieboy707.github.io/chronos-docs/app/" }
+      ],
+      "notReady": {
+        "why": "The console's own gate exits 1 in a fresh checkout here, and the full test suite is too long for this check window.",
+        "observed": [
+          "FAIL: node bin/chronos.cjs verify exits 1 with 'integrity: code differs from the seal - installed libraries (node_modules) differ from the sealed copy' (tried after npm ci, after vendor/deps.tgz, and with the trimmed set).",
+          "NOT RUN: the full suite declares 1521 tests in 213 files; the repo's own gate (release-check) allows 25 minutes and needs the test tools installed by npm ci.",
+          "LIVE: https://chronos-arbitrum-flash-loan-arbitrage-oet5ct.freebuff.site HTTP 200, https://vinnieboy707.github.io/chronos-docs/app/ HTTP 200.",
+          "CONTRACT: deployed at 0x31837899aa8e17a5ef802a17e86149216545d076 on Arbitrum One, inert and unaudited; bytecode differs from the sealed artifact and the console holds no operator key (MAINNET-STATE.md)."
+        ],
+        "needs": [
+          "A clean sh install.sh so the seal check passes, then a full green test run.",
+          "A contract audit.",
+          "Chenzo's decision on the operator key, and whether to redeploy the sealed artifact at a new address."
+        ]
+      }
+    },
+    {
+      "id": "chronos-console",
+      "name": "Chronos Console (older copy)",
+      "repo": "vinnieboy707/chronos-console",
+      "repoUrl": "https://github.com/vinnieboy707/chronos-console",
+      "purpose": "The older copy of the Chronos arbitrage console for Arbitrum One (same console version 2.17.0 as chronos-console-v2), its one-page site and deployment manifests.",
+      "status": "partial",
+      "deployed": true,
+      "links": [
+        { "label": "Command center (live)", "url": "https://vinnieboy707.github.io/chronos-docs/app/" },
+        { "label": "One-page site (live)", "url": "https://chronos-arbitrum-flash-loan-arbitrage-oet5ct.freebuff.site" }
+      ],
+      "notReady": {
+        "why": "Superseded by chronos-console-v2 and its gate exits 1 in a fresh checkout.",
+        "observed": [
+          "FAIL: node bin/chronos.cjs verify exits 1: 'integrity: code differs from the seal'.",
+          "FAIL: node bin/chronos.cjs test exits 2 with the vendored runtime libraries: 'The tests need the test tools (@nomicfoundation/edr, solc, @openzeppelin/contracts ...)'."
+        ],
+        "needs": [
+          "Use chronos-console-v2 as the active repo.",
+          "A clean install and full test run if this copy must stay alive."
+        ]
+      }
+    },
+    {
+      "id": "chronos-arb-contracts",
+      "name": "Chronos Arb Contracts",
+      "repo": "vinnieboy707/chronos-arb-contracts",
+      "repoUrl": "https://github.com/vinnieboy707/chronos-arb-contracts",
+      "purpose": "Solidity contracts for the Chronos Arbitrum One flash-loan executor. The canonical contract is ChronosFlashArbV4 (src/ChronosFlashArbV4.sol); older versions stay in the repo so the history is visible.",
+      "status": "partial",
+      "deployed": false,
+      "links": [
+        { "label": "Repository", "url": "https://github.com/vinnieboy707/chronos-arb-contracts" }
+      ],
+      "notReady": {
+        "why": "Canonical V4 contract is not deployed; the Foundry test suite could not run here (no forge).",
+        "observed": [
+          "PASS: npm run test:tools (node tool tests) exit 0.",
+          "NOT RUN: Foundry suite (49 tests for V4) needs forge, which is not installed here.",
+          "NOT DEPLOYED: V4. The contract live at 0x31837899Aa8e17a5EF802A17e86149216545D076 is the older superseded V2 and is inert."
+        ],
+        "needs": [
+          "Foundry installed, then forge test.",
+          "An independent audit.",
+          "Chenzo's owner key and decision to deploy V4."
+        ]
+      }
+    },
+    {
+      "id": "honeycomb",
+      "name": "Honeycomb (core system)",
+      "repo": "vinnieboy707/honeycomb",
+      "repoUrl": "https://github.com/vinnieboy707/honeycomb",
+      "purpose": "The core Honeycomb system: a council of cells that watches chains and venues, checks trading rules, keeps a tamper-evident audit log, and runs scheduled loops on the owner's server. It reads chain data and holds no wallet keys.",
+      "status": "partial",
+      "deployed": false,
+      "links": [
+        { "label": "Repository", "url": "https://github.com/vinnieboy707/honeycomb" }
+      ],
+      "notReady": {
+        "why": "Its own readiness report scores it 36/100 and its CI workflow is red.",
+        "observed": [
+          "PASS: python3 -X dev -W error -m unittest discover -s tests exit 0.",
+          "READINESS.md (2026-12-19) score 36/100 with open security, operations and CI items.",
+          "GitHub workflow 'verify' last run: completed/failure (2026-12-19T04:56:59Z).",
+          "No GitHub Pages site (https://vinnieboy707.github.io/honeycomb/ returns 404)."
+        ],
+        "needs": [
+          "Close the open items in READINESS.md, then get the verify workflow green.",
+          "A live owner server check on vdizzle."
+        ]
+      }
+    },
+    {
+      "id": "honeycomb-cells",
+      "name": "Honeycomb Cells (shared library)",
+      "repo": "vinnieboy707/honeycomb-cells",
+      "repoUrl": "https://github.com/vinnieboy707/honeycomb-cells",
+      "purpose": "The shared library behind the Honeycomb cells (scanner, vault, candles, pace, hunt, maintenance) plus the rule set and skill documents that all Honeycomb repos compare against. It is a building block for honeycomb, not a standalone app.",
+      "status": "not deployed",
+      "deployed": false,
+      "links": [
+        { "label": "Repository", "url": "https://github.com/vinnieboy707/honeycomb-cells" }
+      ],
+      "notReady": {
+        "why": "Shared library, not a standalone product: no app entry point and no deployment.",
+        "observed": [
+          "PASS: python3 -X dev -W error -m unittest discover -s tests exit 0.",
+          "GitHub workflow 'verify' last run: completed/startup_failure (2026-12-18T10:20:48Z)."
+        ],
+        "needs": [
+          "Use it through honeycomb. Fix the GitHub Actions startup failure before relying on its CI."
+        ]
+      }
+    },
+    {
+      "id": "Hydra-termux",
+      "name": "Hydra-termux (self-running Chronos console)",
+      "repo": "vinnieboy707/Hydra-termux",
+      "repoUrl": "https://github.com/vinnieboy707/Hydra-termux",
+      "purpose": "A self-running version of the Chronos flash-loan arbitrage console for Arbitrum One, built for a phone (Termux) or a small cloud machine: engine, terminal dashboard, shadow test, autopilot installer and phone alerts.",
+      "status": "broken",
+      "deployed": false,
+      "links": [
+        { "label": "Repository", "url": "https://github.com/vinnieboy707/Hydra-termux" }
+      ],
+      "notReady": {
+        "why": "The repo's own test command npm test fails.",
+        "observed": [
+          "npm ci exit 0.",
+          "FAIL: node --require ./test/isolate.cjs --test --test-timeout=90000 test/autopilot.test.cjs exits 1: 'autopilot does every step that does not need you, and is safe to run twice' - AssertionError: expected the written OPENROUTER_API_KEY value to match, it did not.",
+          "WARN: ganache's native uWS binary is missing for Node 24.22.1 (test/batch.test.cjs, test/chain.test.cjs warn and fall back).",
+          "An earlier full npm test run did not finish inside 240 s; test/engine-service.test.cjs timed out at 125 s waiting for its first scan."
+        ],
+        "needs": [
+          "Rerun the suite on Node 22 (the version the repo targets) or fix the autopilot step.",
+          "Get a full green npm test run."
+        ]
+      }
+    },
+    {
+      "id": "chronos-api-product",
+      "name": "Chronos Unified Public Records API",
+      "repo": "vinnieboy707/chronos-api-product",
+      "repoUrl": "https://github.com/vinnieboy707/chronos-api-product",
+      "purpose": "A paid web API that sells California county parcel and book records (Mendocino, Sonoma, Lake) for USDC on Arbitrum One, with a checkout page, payment confirmation and API keys with credits.",
+      "status": "partial",
+      "deployed": true,
+      "links": [
+        { "label": "Checkout page (live)", "url": "https://little-harborbird-367.fly.dev/checkout" },
+        { "label": "Capabilities (live)", "url": "https://little-harborbird-367.fly.dev/v1/capabilities" },
+        { "label": "Quickstart gist", "url": "https://gist.github.com/vinnieboy707/824188b905ab9c0f7892d16dd05a5f19" },
+        { "label": "Paid API details page", "url": "PAID-API.html" }
+      ],
+      "notReady": {
+        "why": "The billing page and capabilities endpoint are live, but there is no test suite and the parcel database is not in the repo.",
+        "observed": [
+          "LIVE: https://little-harborbird-367.fly.dev/checkout HTTP 200; /v1/capabilities HTTP 200; /v1/books/mendocino HTTP 401 (Missing X-API-Key header).",
+          "LOCAL: booted with uvicorn on 127.0.0.1:8099: /checkout HTTP 200, /v1/capabilities HTTP 200, /v1/books/mendocino HTTP 401.",
+          "NOT PRESENT: no tests directory; the SQLite parcel database the data endpoints read is not in the repo."
+        ],
+        "needs": [
+          "The parcel database at /data (real_estate_master.db).",
+          "Owner env values on Fly.io: CRYPTO_WALLET_ADDRESS and CRYPTAPI_WEBHOOK_TOKEN.",
+          "A test suite, and Chenzo's decision on pricing and the paid key."
+        ]
+      }
+    },
+    {
+      "id": "fl-v2",
+      "name": "FlashLiquidator v2 phone bundle",
+      "repo": "vinnieboy707/fl-v2",
+      "repoUrl": "https://github.com/vinnieboy707/fl-v2",
+      "purpose": "The public download for the FlashLiquidator v2 phone bundle. dist/fl-v2.zip (76 KB) holds the Solidity contracts, Hardhat tests, Base v2 config and the deploy and verify scripts.",
+      "status": "not deployed",
+      "deployed": false,
+      "links": [
+        { "label": "Repository", "url": "https://github.com/vinnieboy707/fl-v2" }
+      ],
+      "notReady": {
+        "why": "Only the archive was checked; no tests were run and nothing is deployed.",
+        "observed": [
+          "PASS: unzip -t dist/fl-v2.zip reports 'No errors detected', exit 0.",
+          "NOT RUN: Hardhat tests (test/flash-liquidator-v2.test.js, test/fork.test.js) need npm ci and a Base RPC address.",
+          "NOT DEPLOYED: no deployment was checked."
+        ],
+        "needs": [
+          "Unpack, run npm ci, run the Hardhat tests.",
+          "A Base RPC address and Chenzo's funded deploy key, then the deploy decision."
+        ]
+      }
+    },
+    {
+      "id": "buffy-workspace",
+      "name": "buffy-workspace",
+      "repo": "vinnieboy707/buffy-workspace",
+      "repoUrl": "https://github.com/vinnieboy707/buffy-workspace",
+      "purpose": "Internal working notes, rule files and helper scripts for the Freebuff/Buffy agent (ledgers, plans, watchers, hunting checklists). Not an end-user product.",
+      "status": "not deployed",
+      "deployed": false,
+      "links": [
+        { "label": "Repository", "url": "https://github.com/vinnieboy707/buffy-workspace" }
+      ],
+      "notReady": {
+        "why": "Not a product: no runnable entry point.",
+        "observed": [
+          "Markdown notes, docs, plans and helper scripts only; no README before 2026-12-31.",
+          "GitHub workflow 'nightly method report' last run: completed/startup_failure (2026-12-31T15:14:26Z)."
+        ],
+        "needs": [
+          "Nothing to ship. Keep as internal notes; fix the workflow startup failure if it matters."
+        ]
+      }
+    },
+    {
+      "id": "sidequests",
+      "name": "sidequests",
+      "repo": "vinnieboy707/sidequests",
+      "repoUrl": "https://github.com/vinnieboy707/sidequests",
+      "purpose": "A scratch to-do list, not a software product. It holds one markdown file with two test lines made while testing sync.",
+      "status": "not deployed",
+      "deployed": false,
+      "links": [
+        { "label": "Repository", "url": "https://github.com/vinnieboy707/sidequests" }
+      ],
+      "notReady": {
+        "why": "Not a product: one 121-byte markdown file, no code.",
+        "observed": [
+          "sidequests.md has two unchecked [TECH] test lines; no code, no check, no deployment."
+        ],
+        "needs": [
+          "Nothing to ship."
+        ]
+      }
+    }
+  ]
+}

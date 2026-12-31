@@ -1,0 +1,151 @@
+name: relay checks
+
+# Runs the relay checks on every push and once a day.
+# No third-party action is used. Every step is a plain shell command.
+
+on:
+  push:
+    paths:
+      - "relay-worker/**"
+      - "scripts/main-vp-release.mjs"
+      - "scripts/intent-preflight.mjs"
+      - ".github/workflows/relay.yml"
+  pull_request:
+    paths:
+      - "relay-worker/**"
+      - "scripts/main-vp-release.mjs"
+      - "scripts/intent-preflight.mjs"
+  schedule:
+    - cron: "20 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: node checks and contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Node version
+        run: node --version
+
+      - name: Install relay lint dependency
+        working-directory: relay-worker
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint, no warnings
+        working-directory: relay-worker
+        run: npm run lint
+
+      - name: Syntax, no warnings
+        working-directory: relay-worker
+        run: |
+          set -eu
+          for f in src/index.js src/core.js src/intent-gate.js test/fake-kv.test.mjs test/keeper.test.mjs test/relay-agent.test.mjs test/regression.test.mjs test/components.test.mjs test/trading.test.mjs test/docs.test.mjs test/rollback-doc.test.mjs test/executive-override-doc.test.mjs test/quoter-preflight.test.mjs test/intent-gate.test.mjs ../scripts/main-vp-release.mjs ../scripts/intent-preflight.mjs test/intent-preflight.test.mjs test/main-vp-release.test.mjs test/deploy-live-proof-guard.test.mjs test/deploy-preflight-guard.test.mjs test/deploy-secret-preflight-guard.test.mjs test/errors-write-guard.test.mjs test/errors-write-fail.test.mjs test/errors-step-name-guard.test.mjs scripts/report.mjs skills/check.mjs; do
+            node --check "$f"
+            echo "ok $f"
+          done
+          sh -n scripts/termux-setup.sh
+          sh -n scripts/gate.sh
+          sh -n scripts/prove-live.sh
+          sh -n scripts/deploy-and-prove.sh
+          sh -n scripts/deploy-preflight.sh
+          sh -n scripts/prove-all-routes.sh
+          echo "ok scripts/termux-setup.sh scripts/gate.sh scripts/prove-live.sh scripts/deploy-and-prove.sh scripts/deploy-preflight.sh scripts/prove-all-routes.sh"
+
+      - name: Behaviour test
+        working-directory: relay-worker
+        run: node test/fake-kv.test.mjs
+
+      - name: Keeper token test
+        working-directory: relay-worker
+        run: node test/keeper.test.mjs
+
+      - name: Relay-agent token test
+        working-directory: relay-worker
+        run: node test/relay-agent.test.mjs
+
+      - name: Contract test, no regression
+        working-directory: relay-worker
+        run: node test/regression.test.mjs
+
+      - name: Component map, every part has feedback
+        working-directory: relay-worker
+        run: node test/components.test.mjs
+
+      - name: Trading boundary, records do not move money
+        working-directory: relay-worker
+        run: node test/trading.test.mjs
+
+      - name: Docs, routes, crons, KV keys and config values
+        working-directory: relay-worker
+        run: node test/docs.test.mjs
+
+      - name: Errors write door, POST /errors with dummy bindings
+        working-directory: relay-worker
+        run: node test/errors-write.test.mjs
+
+      - name: Errors write door guard, token refusal and bad body
+        working-directory: relay-worker
+        run: node test/errors-write-guard.test.mjs
+
+      - name: Errors write failed-write guard, loud 5xx on Supabase failure
+        working-directory: relay-worker
+        run: node test/errors-write-fail.test.mjs
+
+      - name: Errors step-name and silent-write guard, /errors 5xx names the step
+        working-directory: relay-worker
+        run: node test/errors-step-name-guard.test.mjs
+
+      - name: Error reporter, POST /errors with dummy bindings
+        working-directory: relay-worker
+        run: node test/report-error.test.mjs
+
+      - name: Error path, real error_log client against fake Supabase
+        working-directory: relay-worker
+        run: node test/error-path.test.mjs
+
+      - name: Docs index and deploy rollback doc
+        working-directory: relay-worker
+        run: node test/rollback-doc.test.mjs
+
+      - name: Voting and executive override rule
+        working-directory: relay-worker
+        run: node test/executive-override-doc.test.mjs
+
+      - name: Quoter preflight, read only
+        working-directory: relay-worker
+        run: node test/quoter-preflight.test.mjs
+
+      - name: Intent gate, pure refusal rules
+        working-directory: relay-worker
+        run: node test/intent-gate.test.mjs
+
+      - name: Skills, one owner per area and a live trigger
+        working-directory: relay-worker
+        run: node skills/check.mjs
+
+      - name: Intent preflight, read only
+        working-directory: relay-worker
+        run: node test/intent-preflight.test.mjs
+
+      - name: Main VP release loader, read only
+        working-directory: relay-worker
+        run: node test/main-vp-release.test.mjs
+
+      - name: Deploy live proof guard, local stub only
+        working-directory: relay-worker
+        run: node test/deploy-live-proof-guard.test.mjs
+
+      - name: Deploy pre-deploy proof guard, local stub only
+        working-directory: relay-worker
+        run: node test/deploy-preflight-guard.test.mjs
+
+      - name: Deploy secret preflight guard, local stub only
+        working-directory: relay-worker
+        run: node test/deploy-secret-preflight-guard.test.mjs

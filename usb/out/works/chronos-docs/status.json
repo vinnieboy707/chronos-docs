@@ -1,0 +1,50 @@
+{
+  "release": "2.9.80",
+  "updated": "2026-12-06",
+  "commit": "f98760d9",
+  "owner": {
+    "name": "Vinnie Hernandez",
+    "handle": "vinnieboy707",
+    "role": "Owner"
+  },
+  "checks": [
+    { "name": "Push gate (fresh)", "state": "ok", "detail": "173.8 s · tree identical before and after" },
+    { "name": "Seal", "state": "ok", "detail": "227 code files + 7 libraries match" },
+    { "name": "Remote verification", "state": "ok", "detail": "VERIFIED · both remotes on one commit" },
+    { "name": "Mail path", "state": "bad", "detail": "refused: no resend_api_key in Vault (25 rows)" },
+    { "name": "Release mirror", "state": "warn", "detail": "stops at 2.9.78 · publish pending" },
+    { "name": "Engine rows", "state": "warn", "detail": "silent since 2026-11-30 07:44Z" },
+    { "name": "Continuous integration", "state": "bad", "detail": "account-level startup_failure · ticket filed" },
+    { "name": "Pages", "state": "ok", "detail": "live · HTTPS enforced · branch build" }
+  ],
+  "keys": [
+    {
+      "name": "Device credentials",
+      "where": "device .env",
+      "what": "SUPABASE_URL and SUPABASE_SERVICE_KEY for the console on this device",
+      "note": "written by `chronos setup`; the gate refuses a commit that contains it"
+    },
+    {
+      "name": "Mail key",
+      "where": "Supabase Vault",
+      "what": "resend_api_key and alert_email, read by the database's own mail trigger",
+      "note": "SQL below; a key stored anywhere else is invisible to the trigger"
+    },
+    {
+      "name": "Executor signer",
+      "where": "Google Cloud KMS or phone keystore",
+      "what": "the key that signs transactions",
+      "note": "never exported, never in the repository, never on this site"
+    }
+  ],
+  "links": [
+    { "label": "Supabase dashboard", "url": "https://supabase.com/dashboard", "where": "database, Vault, SQL editor" },
+    { "label": "Resend API keys", "url": "https://resend.com/api-keys", "where": "mail credentials" },
+    { "label": "Resend delivery log", "url": "https://resend.com/emails", "where": "what actually sent" },
+    { "label": "Primary repository", "url": "https://github.com/vinnieboy707/chronos-console", "where": "private" },
+    { "label": "Mirror repository", "url": "https://github.com/vinnieboy707/chronos-console-v2", "where": "private" },
+    { "label": "Releases", "url": "https://github.com/vinnieboy707/chronos-console/releases", "where": "installable archives" },
+    { "label": "Drive folder", "url": "https://drive.google.com/drive/folders/1crrbxhPvljLoOM5BKzYgtBy2T-VEV1Uz", "where": "run book, proof, downloads" },
+    { "label": "Docs site root", "url": "https://vinnieboy707.github.io/chronos-docs/", "where": "these pages" }
+  ]
+}

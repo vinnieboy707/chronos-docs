@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "frozen_at": "2026-12-12",
+  "note": "Frozen facts of the relay. test/regression.test.mjs reads this file and src/index.js and fails when one of these facts stops being true. A change here is allowed only with a reason in the commit message and a note in README.md.",
+  "source": {
+    "file": "src/index.js",
+    "doc": "https://github.com/vinnieboy707/honeycomb-mcp-server/blob/main/relay-worker/README.md#endpoints"
+  },
+  "endpoints": [
+    { "id": "health", "path": "/health", "why": "The uptime check of the live Worker. A missing route turns every monitor red." },
+    { "id": "note", "path": "/note", "why": "The phone page and buffy both write here. It is the only way a message enters." },
+    { "id": "reply", "path": "/reply", "why": "The page posts the AI answer here, so a reply is stored like a note." },
+    { "id": "alert", "path": "/alert", "why": "The red channel. The watchdog and the keeper depend on it." },
+    { "id": "heartbeat", "path": "/heartbeat", "why": "Without it the 5 minute watchdog raises a false alert every hour." },
+    { "id": "notes", "path": "/notes", "why": "buffy reads new messages here, one page at a time." },
+    { "id": "latest", "path": "/latest", "why": "The page reloads from here." },
+    { "id": "stats", "path": "/stats", "why": "The daily ledger. It is the only day history." },
+    { "id": "candles", "path": "/candles", "why": "The hourly swap candles the 7 minute cron wrote. A reader needs no KV key." },
+    { "id": "ai", "path": "/ai", "why": "The Ask AI box on the page." },
+    { "id": "ai_models", "path": "/ai/models", "why": "The list a new client reads to pick a model id." },
+    { "id": "embed", "path": "/embed", "why": "Vectors for search. The ingest path of Chronos expects this shape." },
+    { "id": "report", "path": "/report", "why": "The on-demand daily report send. It is how a deploy proves the mail path with a real Resend call." },
+    { "id": "errors", "path": "/errors", "why": "The one error path from outside: GET /errors?since=<ISO> returns new public.error_log rows newest first (fallback public.cell_log) for RELAY_TOKEN holders, and POST /errors writes one validated error row to public.error_log for RELAY_TOKEN holders and answers 201 with the row id or 502 with the reason." }
+  ],
+  "constants": [
+    { "id": "kv_prefix", "text": "const PREFIX = \"msg:\"", "why": "Every stored message key starts here. A change hides all old messages." },
+    { "id": "token_env", "text": "env.RELAY_TOKEN", "why": "The shared secret of the core routes. relay-agent no longer reads it; it checks device signatures." },
+    { "id": "ai_model", "text": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "why": "The default chat model. The page shows the answer from it." },
+    { "id": "embed_model", "text": "@cf/baai/bge-base-en-v1.5", "why": "The embedding model. A new model gives vectors of a new width." },
+    { "id": "aave_pool", "text": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5", "why": "The Aave V3 Pool on Base. A wrong address counts the wrong events." },
+    { "id": "liq_topic", "text": "0xe413a321e8681d831f4dbccbca790d2952b56f977908e45be37335533e005286", "why": "topic0 of LiquidationCall. The daily count depends on it." },
+    { "id": "keeper_operator", "text": "0x7e0E77002DDb8482707086F9e3d97c8F9cd1350f", "why": "The operator whose balance and gas the daily check reports." },
+    { "id": "keeper_owner", "text": "0xbdf5cC5F73e81E5BE2d495f04BAc1A864372407a", "why": "The owner address. Its balance is a guard." },
+    { "id": "rpc_fallback", "text": "https://mainnet.base.org", "why": "The second RPC. Without it one outage stops the daily check." },
+    { "id": "device_header", "text": "x-relay-device", "why": "The header a device names itself in. A rename makes every note say unknown." },
+    { "id": "pushed_field", "text": "pushed: r.pushed", "why": "The /alert answer says whether the phone push left. A silent change hides a lost alert." },
+    { "id": "beat_key", "text": "beat:last", "why": "The watchdog reads this key. A rename makes every heartbeat invisible." },
+    { "id": "day_prefix", "text": "day:", "why": "The ledger keys. A rename makes /stats empty." },
+    { "id": "candle_cron", "text": "const CANDLE_CRON = \"7 * * * *\"", "why": "The hourly candle trigger. A rename makes the handler treat the run as the watchdog." },
+    { "id": "candle_prefix", "text": "candle:", "why": "The candle keys. A rename makes /candles empty and the rerun write a second row." },
+    { "id": "swap_topic", "text": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67", "why": "topic0 of the Uniswap V3 Swap event, which Aerodrome Slipstream also emits. A wrong topic counts no swap." },
+    { "id": "usdc_base", "text": "const USDC_BASE = \"0x833589fcd6edb6e08f4c7c32d4f71b54bda02913\"", "why": "The quote token the hunter searches with. A wrong address candles another market or refuses every pool." },
+    { "id": "hunter_search", "text": "const HUNTER_SEARCH = \"https://api.dexscreener.com/latest/dex/search?q=\"", "why": "The hunter's first source. A rename makes every pick fail and no candle is written." },
+    { "id": "hunter_pools", "text": "const HUNTER_POOLS = \"https://api.geckoterminal.com/api/v2/networks/base/tokens/\"", "why": "The hunter's deepest-pool source. A wrong host picks another pool or nothing." },
+    { "id": "hunter_floors", "text": "const HUNTER_MIN_LIQUIDITY = 100000", "why": "The hunter's liquidity floor. A lower floor candles a thin pool its rule would refuse." },
+    { "id": "hunter_volume", "text": "const HUNTER_MIN_VOLUME = 250000", "why": "The hunter's 24 hour volume floor. A lower floor candles a quiet pool its rule would refuse." },
+    { "id": "candle_max_pools", "text": "const CANDLE_MAX_POOLS = 3", "why": "The most pools one run candles. More pools can pass the 50 subrequest limit of the free plan." },
+    { "id": "pick_key", "text": "const PICK_KEY = \"pick:last\"", "why": "The last good pick. A rename leaves no fallback when a source fails, and the hour gets no candle." },
+    { "id": "pool_meta_prefix", "text": "const POOL_META_PREFIX = \"poolmeta:\"", "why": "The cache of token0, token1, decimals and fee. A rename reads them again every hour." },
+    { "id": "dedup_window", "text": "const ALERT_DEDUP_MS = 60 * 60 * 1000", "why": "One hour of alert dedup. A smaller value floods the phone." },
+    { "id": "stale_window", "text": "const BEAT_STALE_MS = 10 * 60 * 1000", "why": "Ten minutes before a heartbeat counts as stale." },
+    { "id": "resend_url", "text": "const RESEND_URL = \"https://api.resend.com/emails\"", "why": "The one mail API the Worker calls. A change sends the report somewhere else." },
+    { "id": "report_from", "text": "const REPORT_FROM_DEFAULT = \"Honeycomb relay <onboarding@resend.dev>\"", "why": "The Resend test sender. With no verified domain it is the only sender that delivers, and only to the account's own address." },
+    { "id": "loop_env", "text": "env.RELAY_AGENT_URL", "why": "The one switch of the project loop. With it unset, or not https, nothing is copied and the relay works from KV alone." },
+    { "id": "loop_device_sig", "text": "\"x-chronos-sig\": base64Text(sig)", "why": "The Worker signs each loop copy as an approved device. relay-agent refuses an unsigned copy, so without it nothing lands." },
+    { "id": "loop_kinds", "text": "const LOOP_KINDS = { note: \"owner_note\", reply: \"owner_reply\", alert: \"alert\", heartbeat: \"heartbeat\" }", "why": "The route to kind map. Each kind must be in the hub's list for project relay, or the door refuses every copy." },
+    { "id": "loop_severity", "text": "const LOOP_SEVERITY = { alert: \"error\", warn: \"warn\", info: \"info\" }", "why": "An alert counts as an error in loop_health. A softer map hides a red alert from the portal." },
+    { "id": "loop_timeout", "text": "const LOOP_TIMEOUT_MS = 3000", "why": "The copy gives up after 3 seconds. A longer wait keeps a dead function's request open under waitUntil." },
+    { "id": "loop_fail_prefix", "text": "const LOOP_FAIL_PREFIX = \"loopfail:\"", "why": "The day's failure counter that /stats reads. A rename makes every failed copy invisible." },
+    { "id": "project_default", "text": "const PROJECT_DEFAULT = \"relay\"", "why": "The project a note is about when it names none. It is a label on the message, never the project the hub row is written as." }
+  ],
+  "forbidden": [
+    { "id": "no_service_role", "text": "service_role", "why": "The Worker must never hold a Supabase key that skips row rules in a write path. The one exception is the /errors pair (m290): GET /errors reads error_log or cell_log, and POST /errors writes one validated row to public.error_log only. Both keep the key out of logs and answers, and no other route holds a Supabase key." },
+    { "id": "no_private_key", "text": "PRIVATE KEY", "why": "The Worker must never hold a wallet key or carry a key in its source. Its one key, the loop device key, is the secret RELAY_DEVICE_KEY." },
+    { "id": "no_send_raw", "text": "eth_sendRawTransaction", "why": "The Worker must never send a transaction." },
+    { "id": "no_sign_call", "text": "signTransaction", "why": "The Worker must never sign." }
+  ],
+  "trading": {
+    "frozen_at": "2026-12-13",
+    "doc": "TRADING.md",
+    "rule": "The relay records. It never moves money.",
+    "why": "A record tells you what happened. A trade needs a different process, a different key store and a different review. This row keeps the two apart.",
+    "moves_money": false,
+    "signer": "not built",
+    "parts": [
+      { "name": "Watcher", "owns": "candles, heartbeat, alerts, ledger, last pick", "file": "src/index.js", "holds_key": false, "built": true },
+      { "name": "Quoter", "owns": "block reads, quotes, cost model, candidate list", "file": null, "holds_key": false, "built": false },
+      { "name": "Signer", "owns": "nonce, caps, simulate, sign, send, receipt", "file": null, "holds_key": true, "built": false }
+    ],
+    "caps": [
+      { "id": "MIN_EDGE_BPS", "value": 30 },
+      { "id": "SLIPPAGE_BPS", "value": 30 },
+      { "id": "MAX_GAS_GWEI", "value": 0.05 },
+      { "id": "MAX_TRADE_USD", "value": 50 },
+      { "id": "MAX_TRADE_USD_CEILING", "value": 1000 },
+      { "id": "MAX_DAY_LOSS_PCT", "value": 2 },
+      { "id": "COOLDOWN_AFTER_REVERT_MS", "value": 60000 },
+      { "id": "MIN_POOL_LIQUIDITY_USD", "value": 100000 },
+      { "id": "ALLOWED_ROUTERS_MAX", "value": 3 }
+    ],
+    "forbidden": [
+      { "id": "no_send", "text": "eth_sendRawTransaction", "why": "The relay must never send a transaction." },
+      { "id": "no_sign", "text": "signTransaction", "why": "The relay must never sign." },
+      { "id": "no_sign_eth", "text": "eth_signTransaction", "why": "The relay must never sign." },
+      { "id": "no_key", "text": "PRIVATE KEY", "why": "The relay must never hold a signing key." },
+      { "id": "no_wallet", "text": "new Wallet(", "why": "A wallet object in this folder is a key path. It belongs in the signer folder." }
+    ],
+    "claim_words": ["guaranteed", "risk-free", "always profitable"],
+    "check": "test/trading.test.mjs"
+  },
+  "loop": {
+    "frozen_at": "2026-12-15",
+    "doc": "https://github.com/vinnieboy707/honeycomb-mcp-server/blob/main/relay-worker/README.md#project-loop",
+    "hub": "chronos-console server/migrations/2026-12-14-project-loop.sql, function loop_event_write",
+    "function": "supabase/functions/relay-agent/index.ts",
+    "table": "project_events",
+    "project": "relay",
+    "mode": "live",
+    "kinds": ["heartbeat", "owner_note", "owner_reply", "alert", "status"],
+    "auth": "Ed25519 device signature over ${ts}.${body}: x-device-pub, x-chronos-ts, x-chronos-sig; the Worker signs as approved device relay-worker with RELAY_DEVICE_KEY and RELAY_DEVICE_PUB",
+    "why": "The relay writes into the hub as project relay, mode live, with only the kinds the hub allows it. The function forces all three, so a caller can never write as another project or call a live event a simulation."
+  },
+  "checks": {
+    "doc": "https://github.com/vinnieboy707/honeycomb-mcp-server/blob/main/relay-worker/README.md",
+    "commands": [
+      "test/fake-kv.test.mjs",
+      "test/regression.test.mjs",
+      "test/components.test.mjs",
+      "test/trading.test.mjs",
+      "skills/check.mjs",
+      "test/relay-agent.test.mjs"
+    ],
+    "named_in": ["README.md", "POLICY.md"],
+    "why": "The deploy note and the rule must name every check. A check that no document names is a check nobody runs."
+  },
+  "wrangler": {
+    "doc": "https://github.com/vinnieboy707/honeycomb-mcp-server/blob/main/relay-worker/wrangler.toml",
+    "kv_binding": "RELAY",
+    "ai_binding": "AI",
+    "crons": ["17 15 * * *", "*/5 * * * *", "7 * * * *"],
+    "secret_name": "RELAY_TOKEN"
+  }
+}

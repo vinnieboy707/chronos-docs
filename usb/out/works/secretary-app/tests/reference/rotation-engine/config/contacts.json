@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "_about": "Fill in REAL, verified addresses only. Leave a value empty and the engine sends a plain reminder with no email button (fail closed). Placeholder domains are rejected.",
+  "contacts": {
+    "tier1.submit_docs": "",
+    "tier2.auto_insurance": "",
+    "tier2.esim": "",
+    "tier3.bank": "",
+    "tier4.rebates": "",
+    "tier5.returns": "",
+    "tier6.streaming": "",
+    "credit.debt_validation": "",
+    "credit.loan_terms": ""
+  }
+}

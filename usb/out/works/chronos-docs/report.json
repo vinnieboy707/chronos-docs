@@ -1,0 +1,35 @@
+{
+  "title": "Chronos verification report",
+  "generatedFor": "2026-12-06",
+  "commit": "a14e15b1",
+  "summary": "The sealed tree was verified against itself, the local gate passed, and continuous integration was diagnosed rather than assumed. Two claims are strong, one is blocked, and the block is not in this repository.",
+  "checks": [
+    { "name": "Push gate (fresh)", "result": "pass", "detail": "137.2 s, tree identical before and after, release gate green" },
+    { "name": "Seal trigger (syntax, vocabulary, docs, suite)", "result": "pass", "detail": "suite 130.0 s, 0 open findings" },
+    { "name": "Seal comparison", "result": "pass", "detail": "227 code files + 7 libraries match the seal" },
+    { "name": "Archive install proof", "result": "pass", "detail": "archive extracts, library bundle unpacks, plain verify exits 0" },
+    { "name": "Production dependency audit", "result": "pass", "detail": "0 vulnerabilities" },
+    { "name": "Pushed tree equals tested tree", "result": "pass", "detail": "same tree object on local, primary and mirror; 628 files, 0 differing paths, 0 empty files" },
+    { "name": "Continuous integration", "result": "blocked", "detail": "every run ends in startup_failure with zero jobs, including a manual dispatch; account-level, not repository-level" }
+  ],
+  "dependencies": [
+    { "package": "ws", "from": "8.23.0", "to": "8.23.1", "note": "also pinned in overrides" },
+    { "package": "playwright", "from": "1.65.1", "to": "1.65.2", "note": "development" },
+    { "package": "@nomicfoundation/edr", "from": "0.27.0", "to": "0.27.1", "note": "development" },
+    { "package": "@supabase/supabase-js", "from": "2.119.2", "to": "2.120.0", "note": "tooling only" },
+    { "package": "solc", "from": "0.8.24", "to": "held", "note": "the contract artifact hash gate was built with this version" },
+    { "package": "@openzeppelin/contracts", "from": "5.4.0", "to": "held", "note": "a bump changes compiled bytecode and breaks the same gate" }
+  ],
+  "scope": {
+    "proves": [
+      "The committed tree passed the local gates on the machine that pushed it, and the seal matches it.",
+      "The archive a device receives verifies after its library bundle is unpacked.",
+      "The tree on both remotes is byte-identical to the tree that was tested."
+    ],
+    "doesNotProve": [
+      "That continuous integration ran: it has never run on this account, so no CI result exists for any commit.",
+      "That the engine is producing fresh rows, or that mail is being delivered: both are runtime states, recorded separately.",
+      "That any third party reproduced the result on different hardware."
+    ]
+  }
+}

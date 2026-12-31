@@ -1,0 +1,129 @@
+#!/usr/bin/env node
+'use strict';
+// Gate for command-board: a static site with inline scripts.
+// It checks the files that ship, compiles every inline script, resolves local
+// links, and refuses half-done markers. Exits non-zero on any failure.
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const ROOT = __dirname;
+let checks = 0;
+const failures = [];
+
+function pass(name) { checks++; console.log('ok   ' + name); }
+function fail(name, why) { checks++; failures.push(name + ': ' + why); console.log('FAIL ' + name + ' — ' + why); }
+
+const PAGES = ['index.html', 'live.html'];
+const SCRIPTS = ['loop-health.js'];
+const TESTS = ['test/loop-health.test.js'];
+const FILES = [...PAGES, ...SCRIPTS, ...TESTS, 'README.md'];
+
+for (const f of FILES) {
+  const p = path.join(ROOT, f);
+  if (!fs.existsSync(p)) { fail(f, 'file missing'); continue; }
+  if (fs.statSync(p).size === 0) { fail(f, 'file is empty'); continue; }
+  pass(f + ' exists and is not empty');
+}
+
+const LOCAL = /^(?![a-z][a-z0-9+.-]*:|\/\/|#)/i;
+
+for (const f of PAGES) {
+  const p = path.join(ROOT, f);
+  if (!fs.existsSync(p)) continue;
+  const text = fs.readFileSync(p, 'utf8');
+
+  const scripts = [...text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+    .map((m) => m[1])
+    .filter((s) => s.trim());
+  if (scripts.length === 0) {
+    fail(f + ' inline JS compiles', 'no inline script found');
+  } else {
+    let broke = false;
+    scripts.forEach((src, i) => {
+      try {
+        new vm.Script(src, { filename: f + ' script ' + (i + 1) });
+      } catch (e) {
+        broke = true;
+        fail(f + ' inline JS compiles', 'script ' + (i + 1) + ': ' + e.message);
+      }
+    });
+    if (!broke) pass(f + ' inline JS compiles (' + scripts.length + ' block(s))');
+  }
+
+  const refs = [...text.matchAll(/\b(?:href|src)\s*=\s*["']?([^"'\s>]+)/gi)]
+    .map((m) => m[1])
+    .filter((u) => LOCAL.test(u) && !u.startsWith('?'));
+  for (const ref of refs) {
+    const target = path.join(ROOT, ref.split('?')[0]);
+    if (fs.existsSync(target)) pass(f + ' link ' + ref + ' resolves');
+    else fail(f + ' link ' + ref + ' resolves', 'no such file');
+  }
+
+  const left = text.match(/\b(TODO|FIXME|XXX|HACK)\b/);
+  if (left) fail(f + ' has no half-done marker', 'found ' + left[1]);
+  else pass(f + ' has no half-done marker');
+}
+
+// Standalone scripts the pages include: they must compile and carry no half-done marker.
+for (const f of [...SCRIPTS, ...TESTS]) {
+  const p = path.join(ROOT, f);
+  if (!fs.existsSync(p)) continue;
+  const text = fs.readFileSync(p, 'utf8');
+  try {
+    new vm.Script(text, { filename: f });
+    pass(f + ' compiles');
+  } catch (e) {
+    fail(f + ' compiles', e.message);
+  }
+  const left = text.match(/\b(TODO|FIXME|XXX|HACK)\b/);
+  if (left) fail(f + ' has no half-done marker', 'found ' + left[1]);
+  else pass(f + ' has no half-done marker');
+}
+
+// No secret may ship. The patterns are built from pieces so this file does not match itself.
+const SECRET = [
+  ['a service-role key name', new RegExp('service' + '_role', 'i')],
+  ['a Supabase secret key', new RegExp('sb' + '_secret_')],
+  ['a JWT (legacy anon or service key)', new RegExp('ey' + 'J[A-Za-z0-9_-]{10,}\\.ey' + 'J')],
+  ['a private key block', new RegExp('-----BEGIN [A-Z ]*PRIVATE' + ' KEY-----')],
+  ['a live payment key', new RegExp('sk' + '_live_')],
+];
+function walk(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
+    if (d.name === '.git' || d.name === 'node_modules') return [];
+    const p = path.join(dir, d.name);
+    return d.isDirectory() ? walk(p) : [p];
+  });
+}
+let secretHits = 0;
+for (const p of walk(ROOT)) {
+  const rel = path.relative(ROOT, p);
+  if (rel === 'check.js') continue;
+  const text = fs.readFileSync(p, 'utf8');
+  for (const [what, re] of SECRET) {
+    if (re.test(text)) { secretHits++; fail(rel + ' holds no secret', 'looks like ' + what); }
+  }
+}
+if (!secretHits) pass('no secret-looking string in any file');
+
+// The only key a page may carry is a publishable one.
+const lh = path.join(ROOT, 'loop-health.js');
+if (fs.existsSync(lh)) {
+  const m = fs.readFileSync(lh, 'utf8').match(/PUBLISHABLE_KEY = '([^']*)'/);
+  if (m && /^sb_publishable_[A-Za-z0-9_-]{8,}$/.test(m[1])) pass('loop-health.js carries only a publishable key');
+  else fail('loop-health.js carries only a publishable key', m ? 'PUBLISHABLE_KEY is not sb_publishable_…' : 'no PUBLISHABLE_KEY constant');
+}
+
+const readme = path.join(ROOT, 'README.md');
+if (fs.existsSync(readme)) {
+  const text = fs.readFileSync(readme, 'utf8');
+  const missing = PAGES.filter((p) => !text.includes(p));
+  if (missing.length) fail('README names every page', 'missing ' + missing.join(', '));
+  else pass('README names every page');
+  if (/npm test/.test(text)) pass('README states the gate command');
+  else fail('README states the gate command', 'no "npm test" line');
+}
+
+console.log('\n' + (failures.length ? 'FAILED: ' + failures.length + ' of ' + checks + ' checks' : 'PASS: ' + checks + ' checks'));
+process.exit(failures.length ? 1 : 0);

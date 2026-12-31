@@ -1,0 +1,67 @@
+; Honeycomb Cloud MCP Cluster Server — user unit (v22.0.0-real-execution).
+;
+; install.sh writes this into ~/.config/systemd/user/ with absolute paths, then:
+;   systemctl --user daemon-reload
+;   systemctl --user enable --now honeycomb.service
+;
+; %h is the user's home directory. Default install location is ~/honeycomb_mcp_server.
+;
+; The interpreter in ExecStart below is what install.sh writes for a host where
+; `python3 -m venv` works. On a host without python3-venv (Debian/Ubuntu split it
+; out) install.sh falls back to the system interpreter and writes:
+;   ExecStart=/usr/bin/python3 %h/honeycomb_mcp_server/honeycomb_mcp_server.py --hybrid 8080 --host 0.0.0.0
+; The server is stdlib-only, so both lines are equivalent.
+;
+; Lingering must be enabled so it starts at boot without a login shell:
+;   sudo loginctl enable-linger jeffrey
+;
+; Credentials: the four dRPC tokens live in ~/.config/honeycomb/honeycomb.env
+; (mode 0600, created by install.sh, read by this unit and also by the server's
+; own env-file loader). The leading "-" means the unit still starts when the
+; file is missing; the server then reports the tokens as missing instead of
+; failing. Put no secret in this unit file: it is world-readable.
+
+[Unit]
+Description=Honeycomb Cloud MCP Cluster Server v22.0.0-real-execution
+Documentation=https://github.com/vinnieboy707/honeycomb-mcp-server
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=%h/honeycomb_mcp_server
+# tokens first, so the plain Environment= lines below still win for their names
+EnvironmentFile=-%h/.config/honeycomb/honeycomb.env
+Environment=HONEYCOMB_ENV_FILE=%h/.config/honeycomb/honeycomb.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONIOENCODING=utf-8
+Environment=HONEYCOMB_VAULT=%h/honeycomb_mcp_server/vault_store.db
+Environment=HONEYCOMB_RATE_LIMIT=120
+Environment=HONEYCOMB_RATE_WINDOW=60
+ExecStart=%h/honeycomb_mcp_server/.venv/bin/python %h/honeycomb_mcp_server/honeycomb_mcp_server.py --hybrid 8080 --host 0.0.0.0
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+KillSignal=SIGTERM
+SyslogIdentifier=honeycomb
+StandardOutput=journal
+StandardError=journal
+
+# hardening: the server only ever writes the vault and its own directory
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/honeycomb_mcp_server
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=default.target

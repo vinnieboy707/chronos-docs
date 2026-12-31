@@ -1,0 +1,964 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "final-pass-kit-canary-lands-inside-multi-line-py",
+      "title": "Final pass: kit canary lands inside multi-line Python docstrings",
+      "state": "done",
+      "opened": "2026-12-19T01:28:31Z",
+      "next": "Kit bug, not this repo: 17 of 21 tests/test_*.py are reported 'cannot fail' because the canary goes on line 3, inside the module docstring (tests/test_cell_log.py, test_checkpoints.py, test_council.py and 14 more). Placed after the docstring, all 21 go red (checked 2026-12-19). Fix canary() in /home/claude/kit/.agents/handoff.mjs to skip the whole docstring, ship it as kit 1.1.1 to every repo; do not edit .agents/handoff.mjs here by hand",
+      "route": "not started",
+      "owner": "claude",
+      "progress": [
+        {
+          "at": "2026-12-19T03:05:52Z",
+          "note": "claude: chore: kit 1.1.1 reruns the canaries after the docstring"
+        }
+      ],
+      "estimateMin": 30,
+      "closed": "2026-12-19T03:05:52Z",
+      "proof": "kit 1.1.1 tests rerun 2026-12-19 03:05Z: all 35 canaries went red (21 of 21 tests/test_*.py, 14 of 14 relay-worker tests); python-unittest caught 28 of 60 mutants (47%), relay-worker 21 of 37 (57%)"
+    },
+    {
+      "id": "ready-pin-a-javascript-linter-for-relay-worker",
+      "title": "Ready: pin a JavaScript linter for relay-worker",
+      "state": "done",
+      "opened": "2026-12-19T04:33:52Z",
+      "next": "Wire npm run lint into relay-worker/scripts/gate.sh and the relay CI workflow, record the m285 docs and CHANGELOG, close the item and push.",
+      "route": "READINESS.md R-COR-11",
+      "owner": "claude",
+      "progress": [
+        {
+          "at": "2026-12-22T13:33:18Z",
+          "note": "freebuff: Claim ready-pin-a-javascript-linter-for-relay-worker (m285): pin ESLint for relay-worker and run it inside the gate."
+        },
+        {
+          "at": "2026-12-22T13:33:27Z",
+          "note": "freebuff: Pin eslint 10.17.0 and @eslint/js 10.0.1 in relay-worker/package.json with a lockfile, add eslint.config.js with Worker/Node globals and commented rule choices, and fix all 67 lint findings."
+        },
+        {
+          "at": "2026-12-22T13:33:27Z",
+          "note": "freebuff: Run pinned ESLint inside relay-worker/scripts/gate.sh as step 2 and in the relay CI workflow; record the m285 lint rules, red/green proof and counts in README, POLICY and CHANGELOG."
+        }
+      ],
+      "estimateMin": 60,
+      "closed": "2026-12-22T13:33:27Z",
+      "proof": "ESLint 10.17.0 pinned with @eslint/js 10.0.1 and lockfile; npm run lint exit 0 with 0 findings; gate step 2 runs lint and exits 2 on a finding; gate exit 0; 315 Python tests OK"
+    },
+    {
+      "id": "prove-relay-token-split-for-keeper-routes-and-co",
+      "title": "prove relay token split for keeper routes and core routes (m256)",
+      "state": "done",
+      "opened": "2026-12-22T05:52:11Z",
+      "next": "Chenzo confirms no deploy is needed; aave-keeper-base docs updated separately for m256.",
+      "route": "not started",
+      "owner": "freebuff",
+      "progress": [
+        {
+          "at": "2026-12-22T05:52:16Z",
+          "note": "freebuff: Claim m256 token split proof."
+        },
+        {
+          "at": "2026-12-22T05:52:36Z",
+          "note": "freebuff: Add token-split.test.mjs proving /keeper* refuses RELAY_TOKEN and accepts KEEPER_TOKEN, /note and /errors refuse KEEPER_TOKEN and accept RELAY_TOKEN, and no code or doc names the missing token env var; add gate entry and m256 docs line with source dd2004f1 and read time 2026-12-21 15:17 PT."
+        }
+      ],
+      "closed": "2026-12-22T05:52:36Z",
+      "proof": "gate 17 checks exit 0; token-split 16 pass exit 0"
+    },
+    {
+      "id": "prove-errors-is-wired-and-ready-to-deploy-m268",
+      "title": "Prove /errors is wired and ready to deploy (m268)",
+      "state": "done",
+      "opened": "2026-12-22T09:05:37Z",
+      "next": "Chenzo sets Worker secrets SUPABASE_URL, a Supabase service key and RELAY_TOKEN, sets project secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, runs sh relay-worker/scripts/gate.sh, deploys honeycomb-relay and proves /errors 401/401/200.",
+      "route": "not started",
+      "owner": "freebuff",
+      "progress": [
+        {
+          "at": "2026-12-22T09:05:44Z",
+          "note": "freebuff: Claim m268 to prove /errors wiring and deploy readiness."
+        },
+        {
+          "at": "2026-12-22T09:08:25Z",
+          "note": "freebuff: Proved GET /errors is wired with RELAY_TOKEN only and the public.error_log read; strengthened errors-route.test.mjs to fail on route removal or loosened auth; added m268 deploy steps with exact secret names to README and docs/CHANGELOG."
+        }
+      ],
+      "closed": "2026-12-22T09:08:25Z",
+      "proof": "route in relay-worker/src/index.js reads RELAY_TOKEN and public.error_log via GET; red/green proofs captured; no deploy run"
+    },
+    {
+      "id": "check-relay-secret-names-in-workspace-env-and-re",
+      "title": "Check relay secret names in workspace env and record m271 table",
+      "state": "done",
+      "opened": "2026-12-22T09:39:24Z",
+      "next": "Chenzo sets the missing names in project Secrets and the Worker env, then the m262 deploy can proceed",
+      "route": "not started",
+      "owner": "freebuff",
+      "progress": [
+        {
+          "at": "2026-12-22T09:40:42Z",
+          "note": "freebuff: Checked workspace env names for relay secrets, added m271 presence table to relay-worker/README.md and CHANGELOG; no relay, Supabase, Cloudflare or keeper name was present, so no alias change and no deploy."
+        }
+      ],
+      "closed": "2026-12-22T09:40:42Z",
+      "proof": "m271 table records none of the relay names set in the workspace env at 2026-12-22 01:38 PST"
+    },
+    {
+      "id": "prove-get-errors-guard-locally-with-fake-binding",
+      "title": "Prove GET /errors guard locally with fake bindings (m280)",
+      "state": "done",
+      "opened": "2026-12-22T13:17:47Z",
+      "next": "Chenzo sets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in project Secrets and RELAY_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY as Worker secrets, then deploys honeycomb-relay and proves /errors live 401/401/200.",
+      "route": "not started",
+      "owner": "freebuff",
+      "progress": [
+        {
+          "at": "2026-12-22T13:17:53Z",
+          "note": "freebuff: Claim m280 to prove the GET /errors guard locally with dummy env bindings, no deploy."
+        },
+        {
+          "at": "2026-12-22T13:19:01Z",
+          "note": "freebuff: Add relay-worker/test/errors-route-guard.test.mjs proving GET /errors 401 no token, 401 wrong token, and dummy-token upstream reach with the body naming the result; wire it into gate.sh as check 18."
+        },
+        {
+          "at": "2026-12-22T13:19:01Z",
+          "note": "freebuff: Record the m280 local guard proof, live /errors 404 read time, the 18-check gate count, and the one remaining deploy step in README, POLICY, RELAY-LIVE-VS-MAIN and CHANGELOG."
+        },
+        {
+          "at": "2026-12-22T13:19:55Z",
+          "note": "freebuff: Close m280 after pushing the local guard test, 18-check gate wiring, docs and CHANGELOG on main."
+        }
+      ],
+      "closed": "2026-12-22T13:19:55Z",
+      "proof": "node test/errors-route-guard.test.mjs tokenless/wrong-token/upstream exit 0/0/0; red proof exit 1; sh relay-worker/scripts/gate.sh exit 0 (18 checks); python unittest 315 tests OK exit 0; remote main 0c154ff"
+    },
+    {
+      "id": "add-deploy-and-prove-script-for-honeycomb-relay-",
+      "title": "Add deploy-and-prove script for honeycomb-relay (m287)",
+      "state": "done",
+      "opened": "2026-12-22T13:49:27Z",
+      "next": "Add docs/DEPLOY.md with the one-line command, link it from docs/INDEX.md and README, record CHANGELOG, close the item and push.",
+      "route": "not started",
+      "owner": "freebuff",
+      "progress": [
+        {
+          "at": "2026-12-22T13:49:32Z",
+          "note": "freebuff: Claim m287 to add relay-worker/scripts/deploy-and-prove.sh with a --dry-run mode and the one-line docs/DEPLOY.md command."
+        },
+        {
+          "at": "2026-12-22T13:49:42Z",
+          "note": "freebuff: Add relay-worker/scripts/deploy-and-prove.sh: deploy with pinned wrangler@4 then prove GET /errors live (401 no token, 401 wrong token, 200 right RELAY_TOKEN), read the three names from env only, refuse with exit 1 if any is missing, never print a secret; --dry-run skips the deploy. Add sh -n checks to gate.sh and CI."
+        },
+        {
+          "at": "2026-12-22T13:49:43Z",
+          "note": "freebuff: Add docs/DEPLOY.md with the one-line deploy-and-prove command and --dry-run mode, link it from docs/INDEX.md and relay-worker/README.md, and record the m287 proof in CHANGELOG."
+        }
+      ],
+      "closed": "2026-12-22T13:49:43Z",
+      "proof": "deploy-and-prove.sh added with env-only inputs, --dry-run and secret-safe output; dry-run against live reported HTTP 404 on all three checks and exited 1; missing CLOUDFLARE_API_TOKEN exited 1 with names-only message; gate exit 0"
+    },
+    {
+      "id": "trace-error-log-write-path-and-prove-error-path-",
+      "title": "Trace error_log write path and prove error-path test (m289)",
+      "state": "done",
+      "opened": "2026-12-22T14:08:17Z",
+      "next": "Record the trace and exact missing-call-site reason in README and CHANGELOG, close the item and push.",
+      "route": "not started",
+      "owner": "freebuff",
+      "progress": [
+        {
+          "at": "2026-12-22T14:08:31Z",
+          "note": "freebuff: Claim m289 to trace the error_log write path, prove the real client against a fake Supabase, and add a loud-failure guard test."
+        },
+        {
+          "at": "2026-12-22T14:08:32Z",
+          "note": "freebuff: Add relay-worker/test/error-path.test.mjs and test/helpers/error-log.mjs (verbatim writeError client from aave-keeper-base src/error-log.mjs at 0bea432): send one fake error to a fake Supabase fetch, assert project/kind/severity/subject/detail/source, row columns, dummy-key headers and California read time, and guard that failed writes answer FAILED, never ok:true. Wire into gate.sh and CI."
+        },
+        {
+          "at": "2026-12-22T14:08:32Z",
+          "note": "freebuff: Record the m289 trace: no public.error_log writer exists in honeycomb-mcp-server (GET /errors is read-only, relay-agent has no error_log table, cell_log.py writes cell_log via cell_log_write with a silent SQLite fallback); the real writeError client in aave-keeper-base has no production call site, so the exact reason is a missing call site. Update README, POLICY gate count to 19 checks and CHANGELOG."
+        }
+      ],
+      "closed": "2026-12-22T14:08:32Z",
+      "proof": "Trace and exact missing-call-site evidence recorded; relay-worker/test/error-path.test.mjs proves real writeError sends project/kind/severity/subject/detail/source to fake Supabase and reports FAILED on error; red exit 1, green exit 0, gate exit 0"
+    },
+    {
+      "id": "ready-add-post-errors-write-door-to-relay-worker",
+      "title": "Ready: add POST /errors write door to relay Worker (m290)",
+      "state": "done",
+      "opened": "2026-12-22T14:22:46Z",
+      "next": "Push main and wrap up.",
+      "route": "not started",
+      "owner": "freebuff",
+      "progress": [
+        {
+          "at": "2026-12-22T14:22:50Z",
+          "note": "freebuff: Claim ready-add-post-errors-write-door-to-relay-worker (m290): add the POST /errors write door to the relay Worker."
+        },
+        {
+          "at": "2026-12-22T14:22:58Z",
+          "note": "freebuff: Document the POST /errors write door in README, COMPONENTS, RELAY-LIVE-VS-MAIN, DEPLOY, POLICY and AGENTS, and widen the contract errors row and no_service_role rule to allow the validated error_log write only; deploy still waits on Chenzo's secrets."
+        },
+        {
+          "at": "2026-12-22T14:23:10Z",
+          "note": "freebuff: Add POST /errors to relay-worker/src/index.js with the RELAY_TOKEN bearer guard, six-field validation (400 names the missing field), 16384-byte body cap (413), Supabase POST to public.error_log, 201 with row id and 502 with the reason on failure; add test/errors-write.test.mjs with dummy bindings and a recording fake fetch, wire it into gate.sh and CI, and update route-count and token tests."
+        }
+      ],
+      "closed": "2026-12-22T14:23:10Z",
+      "proof": "Red proof: making the write path return 201 on failure made errors-write.test.mjs exit 1 (26 pass, 5 fail); restored, exit 0 (31 pass, 0 fail); gate exit 0."
+    },
+    {
+      "id": "ready-report-every-relay-error-to-post-errors-m2",
+      "title": "Ready: report every relay error to POST /errors (m292)",
+      "state": "done",
+      "opened": "2026-12-22T14:43:44Z",
+      "next": "Push main and wrap up.",
+      "route": "not started",
+      "owner": "freebuff",
+      "progress": [
+        {
+          "at": "2026-12-22T14:43:50Z",
+          "note": "freebuff: Claim ready-report-every-relay-error-to-post-errors-m2 (m292): report every relay error to the relay's own POST /errors route."
+        },
+        {
+          "at": "2026-12-22T14:43:51Z",
+          "note": "freebuff: Document reportError and the m292 reporting in DEPLOY, README, POLICY, COMPONENTS and CHANGELOG; state that reporting goes live only after the deploy and the rows stay local until then, and update the gate count to twenty-one checks."
+        },
+        {
+          "at": "2026-12-22T14:44:02Z",
+          "note": "freebuff: Add relay-worker/src/report.js with reportError (RELAY_TOKEN bearer, required row fields, 2000 ms hard timeout, true only on 201, loud stderr line and false on any failure, never throws). Call it from all 88 Worker catch handlers across index.js (45), core-base.js (11 including the toLoop .catch), core-candles.js (16), core-keeper.js (8) and core.js (8); the 3 inline page UI catches in core-page.js post to /errors from the client script. Thread env through the helpers that lacked it, and load index.js by file URL in tests so its report.js import resolves."
+        }
+      ],
+      "closed": "2026-12-22T14:44:02Z",
+      "proof": "Red proof: making reportError return true on a 500 made report-error.test.mjs exit 1 (15 pass, 3 fail); restored, exit 0 (18 pass, 0 fail); gate exit 0."
+    },
+    {
+      "id": "ready-prove-all-routes-locally-with-wrangler-dev",
+      "title": "Ready: prove all routes locally with wrangler dev (m294)",
+      "state": "done",
+      "opened": "2026-12-22T14:54:33Z",
+      "next": "Push main and wrap up.",
+      "route": "not started",
+      "owner": "freebuff",
+      "progress": [
+        {
+          "at": "2026-12-22T14:55:15Z",
+          "note": "freebuff: Claim ready-prove-all-routes-locally-with-wrangler-dev (m294): prove every route locally with wrangler dev before deploy."
+        },
+        {
+          "at": "2026-12-22T14:55:15Z",
+          "note": "freebuff: Name sh relay-worker/scripts/prove-all-routes.sh in DEPLOY as the step right before the deploy, update README, POLICY, COMPONENTS and CHANGELOG for the local route proof and the gate count."
+        },
+        {
+          "at": "2026-12-22T14:55:25Z",
+          "note": "freebuff: Add relay-worker/scripts/prove-all-routes.sh: starts the real Worker with wrangler dev --local and dummy bindings, starts a local fake Supabase over HTTPS with a throwaway CA and dummy strings, reads all 21 routes from src/index.js and src/core.js, checks GET /health 200, GET /errors 401 no token and wrong token, POST /errors 201 with row id, missing detail 400 naming detail, fake Supabase 500 as 502 with reason, and every other route 401 with no token; prints routes checked 21 of 21, prints NOT COVERED and exits non-zero if uncovered, names a failed route, and stops the local Worker on exit. Wire it into gate.sh as step 3 and add the sh -n line to CI."
+        }
+      ],
+      "closed": "2026-12-22T14:55:25Z",
+      "proof": "Red proof: making the missing-field case expect 201 made prove-all-routes.sh exit 1 (FAIL POST /errors (missing detail): expected 400 naming detail, got HTTP 400 {\"ok\":false,\"error\":\"missing detail\"}); restored, exit 0."
+    },
+    {
+      "id": "ready-guard-tests-for-deploy-and-prove-live-proo",
+      "title": "Ready: guard tests for deploy-and-prove live proof and pre-deploy proof (m297)",
+      "state": "done",
+      "opened": "2026-12-22T16:04:10Z",
+      "next": "Run gate after docs, push main and wrap up.",
+      "route": "not started",
+      "owner": "freebuff",
+      "progress": [
+        {
+          "at": "2026-12-22T16:04:22Z",
+          "note": "freebuff: Claim m297: guard tests for deploy-and-prove.sh live proof and pre-deploy prove-all-routes call."
+        },
+        {
+          "at": "2026-12-22T16:08:25Z",
+          "note": "freebuff: Add two test-only seam names to deploy-and-prove.sh (RELAY_TEST_DEPLOY=1 stub deploy, RELAY_PROVE_ALL_ROUTES alternate prove script) and wire the pre-deploy prove-all-routes call with a clear FAIL line and exit 1 before the deploy."
+        },
+        {
+          "at": "2026-12-22T16:08:40Z",
+          "note": "freebuff: Add test/deploy-live-proof-guard.test.mjs and test/deploy-preflight-guard.test.mjs; both run deploy-and-prove.sh with --dry-run or RELAY_TEST_DEPLOY=1 against a local stub HTTP server with dummy values only. Wire both into gate.sh (steps 25 and 26, 25 checks total) and the relay CI workflow."
+        },
+        {
+          "at": "2026-12-22T16:08:40Z",
+          "note": "freebuff: Record the m297 seam, pre-deploy proof call and both guard tests in docs/DEPLOY.md, relay-worker/README.md, POLICY.md, COMPONENTS.md and CHANGELOG.md, including both red proofs and the green counts."
+        }
+      ],
+      "closed": "2026-12-22T16:08:40Z",
+      "proof": "Red proof 1: removing probe right-token made deploy-live-proof-guard exit 1 (FAIL three live checks reached the server -> saw 2 request(s); FAIL prints ok for the right-token check). Red proof 2: removing the pre-deploy prove call made deploy-preflight-guard exit 1 (FAIL pre-deploy prove-all-routes call ran -> stub prove script was not run; FAIL run exits 1 when the prove script fails -> exit 0). Restored, both exit 0."
+    },
+    {
+      "id": "add-offline-post-errors-auth-and-bad-body-guard-",
+      "title": "Add offline POST /errors auth and bad-body guard test",
+      "state": "done",
+      "opened": "2026-12-22T17:16:10Z",
+      "next": "Push main, run wrapup, report result.",
+      "route": "not started",
+      "owner": "freebuff",
+      "progress": [
+        {
+          "at": "2026-12-22T17:16:29Z",
+          "note": "freebuff: Claim add-offline-post-errors-auth-and-bad-body-guard- (m302): add an offline guard test for POST /errors token refusal and loud 400 bad-body refusal."
+        },
+        {
+          "at": "2026-12-22T17:17:48Z",
+          "note": "freebuff: Add test/errors-write-guard.test.mjs token refusal cases: POST /errors with no token header and with a wrong bearer token answers 401 and sends no request to Supabase. Red proof: weakening the errorsWriteRoute token check on a scratch copy made the test exit 1 (7 pass, 5 fail); restored, exit 0 (5 pass, 0 fail)."
+        },
+        {
+          "at": "2026-12-22T17:18:22Z",
+          "note": "freebuff: Add the bad-body cases to test/errors-write-guard.test.mjs: POST /errors with a valid token and a missing body or invalid JSON answers a loud 400 naming JSON, never 200 or 500, and writes no Supabase row. Wire the test into gate.sh syntax and run steps and the relay CI workflow. Red proof: weakening the bad-JSON reply from 400 to 200 on a scratch copy made the test exit 1 (8 pass, 4 fail); restored, exit 0 (12 pass, 0 fail)."
+        },
+        {
+          "at": "2026-12-22T17:19:13Z",
+          "note": "freebuff: Update relay-worker/POLICY.md, COMPONENTS.md and README.md counts to twenty-four test checks, name test/errors-write-guard.test.mjs, and add the m302 entry to CHANGELOG.md. Gate exits 0 with 26 checks passed."
+        }
+      ],
+      "closed": "2026-12-22T17:19:13Z",
+      "proof": "Offline POST /errors guard test added, red/green proved: token check red exit 1 (5 fail), bad-JSON status red exit 1 (4 fail), green exit 0 (12 pass, 0 fail). Gate exit 0."
+    },
+    {
+      "id": "add-offline-proof-that-post-errors-answers-5xx-o",
+      "title": "Add offline proof that POST /errors answers 5xx on a failed Supabase write (m304)",
+      "state": "done",
+      "opened": "2026-12-22T18:01:22Z",
+      "next": "None. Await the next fleet task.",
+      "route": "not started",
+      "owner": "freebuff",
+      "progress": [
+        {
+          "at": "2026-12-22T18:01:32Z",
+          "note": "freebuff: Claimed m304 to add an offline guard for a failed Supabase write on POST /errors."
+        },
+        {
+          "at": "2026-12-22T18:02:23Z",
+          "note": "freebuff: Added relay-worker/test/errors-write-fail.test.mjs: offline guard that POST /errors with a valid token and body answers a loud 5xx naming the write failure when Supabase refuses (non-2xx) or throws, never 200. Red proof on a scratch copy that returned 200: exit 1, 5 pass 7 fail. Restored: exit 0, 12 pass 0 fail."
+        },
+        {
+          "at": "2026-12-22T18:02:42Z",
+          "note": "freebuff: Wired test/errors-write-fail.test.mjs into relay-worker/scripts/gate.sh (syntax pass and run list) and .github/workflows/relay.yml (syntax pass and new run step), same way as m302. Fixed gate header step count to 27 checks."
+        },
+        {
+          "at": "2026-12-22T18:04:00Z",
+          "note": "freebuff: Updated POLICY.md (R7 list, twenty-five checks, table row), COMPONENTS.md and README.md (failed-write guard section, twenty-five checks) and added the m304 CHANGELOG entry."
+        },
+        {
+          "at": "2026-12-22T18:04:40Z",
+          "note": "freebuff: Closed m304: failed-write guard test added, wired into gate and CI, docs and CHANGELOG updated, gate and wrapup green."
+        }
+      ],
+      "closed": "2026-12-22T18:04:40Z",
+      "proof": "node test/errors-write-fail.test.mjs -> exit 0, 12 pass 0 fail; scratch red copy -> exit 1, 5 pass 7 fail; sh scripts/gate.sh -> exit 0, 27 checks passed (21 of 21 routes, 24 probes, 25 test checks); node .agents/handoff.mjs wrapup -> ALL CHECKS PASS"
+    },
+    {
+      "id": "offline-guard-errors-5xx-names-failing-step-and-",
+      "title": "Offline guard: /errors 5xx names failing step and no 200 on silent write (m297)",
+      "state": "done",
+      "opened": "2026-12-23T08:27:46Z",
+      "next": "None. Await the next fleet task.",
+      "route": "not started",
+      "owner": "freebuff",
+      "progress": [
+        {
+          "at": "2026-12-23T08:27:52Z",
+          "note": "freebuff: Claimed m297: offline guard that /errors 5xx names the failing step and never answers 200 on a silent Supabase write."
+        },
+        {
+          "at": "2026-12-23T08:30:15Z",
+          "note": "freebuff: Added relay-worker/test/errors-step-name-guard.test.mjs: offline guard that every /errors 5xx answer names the failing step (http <status>, unreachable, response is not JSON, response has no row id, response is not an array, or the missing env name), and that no silent Supabase write failure answers 200 or reports ok. Red proofs: failed-write branch returning 200 gave exit 1 (10 pass, 8 fail); dropping step names gave exit 1 (15 pass, 3 fail). Green exit 0 (18 pass, 0 fail)."
+        },
+        {
+          "at": "2026-12-23T08:30:23Z",
+          "note": "freebuff: Wired test/errors-step-name-guard.test.mjs into relay-worker/scripts/gate.sh (syntax pass and run list) and .github/workflows/relay.yml (syntax pass and run step); gate header now says steps 4 to 28, twenty-six test checks."
+        },
+        {
+          "at": "2026-12-23T08:30:30Z",
+          "note": "freebuff: Updated relay-worker/POLICY.md (R7 list, twenty-six checks, enforcement row), COMPONENTS.md and README.md (count and step-name guard section), and added the m297 fleet CHANGELOG entry with both red proofs and green counts."
+        },
+        {
+          "at": "2026-12-23T08:31:09Z",
+          "note": "freebuff: Closed m297 fleet item: offline /errors step-name and silent-write guard added, wired into gate and CI, docs and CHANGELOG updated, gate and Python unittest green."
+        }
+      ],
+      "closed": "2026-12-23T08:31:09Z",
+      "proof": "node test/errors-step-name-guard.test.mjs -> exit 0, 18 pass 0 fail; scratch red copies -> exit 1 (10 pass 8 fail; 15 pass 3 fail); sh scripts/gate.sh -> exit 0, 28 checks passed (21 of 21 routes, 24 probes, 26 test checks); python3 -m unittest discover -s tests -> exit 0 (315 tests, OK)"
+    },
+    {
+      "id": "relay-deploy-preflight-checks-five-env-names-and",
+      "title": "Relay deploy preflight checks five env names and dry-run (m319)",
+      "state": "done",
+      "opened": "2026-12-23T17:26:35Z",
+      "next": "Chenzo sets the five deploy names in the environment, reruns sh relay-worker/scripts/deploy-preflight.sh (must print all SET and dry-run exit 0), then deploys.",
+      "route": "not started",
+      "owner": "freebuff",
+      "progress": [
+        {
+          "at": "2026-12-23T17:26:41Z",
+          "note": "freebuff: Claim m319: add the relay deploy preflight script and its missing-secret guard test, and add relay worker tests to the default run."
+        },
+        {
+          "at": "2026-12-23T17:32:21Z",
+          "note": "freebuff: Added relay-worker/scripts/deploy-preflight.sh (SET/MISSING by name only, never prints a value; runs wrangler deploy --dry-run when CLOUDFLARE_API_TOKEN is set and reports exit code and last lines; exits 1 naming the first missing variable) and relay-worker/test/deploy-secret-preflight-guard.test.mjs (65 checks, offline with dummy env and stub wrangler). Wired the test into gate.sh (check 29, 27 test checks) and relay CI; added the relay gate to the default wrapup test command in .agents/config.json; updated README, POLICY, COMPONENTS, DEPLOY, ship-it skill, RELEASING and CHANGELOG."
+        }
+      ],
+      "estimateMin": 45,
+      "closed": "2026-12-23T17:32:21Z",
+      "proof": "node test/deploy-secret-preflight-guard.test.mjs -> exit 0, 65 pass 0 fail; red proofs -> exit 1 (51 pass 14 fail; 59 pass 6 fail); real preflight run -> exit 1, all five MISSING, first missing CLOUDFLARE_API_TOKEN; npm run lint -> exit 0; Python unittest 315 tests OK; relay gate exit 0, 29 checks"
+    },
+    {
+      "id": "environment-variable-name-canon-and-drift-check-",
+      "title": "Environment variable name canon and drift check (m323)",
+      "state": "done",
+      "opened": "2026-12-23T22:35:20Z",
+      "next": "None. Await the next fleet task.",
+      "route": "not started",
+      "owner": "freebuff",
+      "progress": [
+        {
+          "at": "2026-12-23T22:35:25Z",
+          "note": "freebuff: Claim m323: one canonical environment variable name list and a drift check for code and docs."
+        },
+        {
+          "at": "2026-12-23T22:40:29Z",
+          "note": "freebuff: Added config/env-names.txt (56 entries: 55 exact names plus the HONEYCOMB_TOKEN_<CELL> family), tests/test_env_canon.py (4 tests) that scans Python, relay JS/TS and shell code against the canon and compares the canon blocks in docs/DEPLOY.md and relay-worker/README.md, and the m323 CHANGELOG entry."
+        },
+        {
+          "at": "2026-12-23T22:41:00Z",
+          "note": "freebuff: Closed m323: canon config/env-names.txt (56 entries: 55 exact names plus HONEYCOMB_TOKEN_<CELL>), check tests/test_env_canon.py wired into the default Python unittest run, canon blocks in docs/DEPLOY.md and relay-worker/README.md, red/green proofs, lint and full default run green, CHANGELOG updated."
+        }
+      ],
+      "closed": "2026-12-23T22:41:00Z",
+      "proof": "python3 -X dev -W error -m unittest tests.test_env_canon -> exit 0, 4 tests OK; red code env.RELAY_TOKN -> exit 1 (RELAY_TOKN at relay-worker/src/index.js:1467); red docs missing TMPDIR -> exit 1; restored -> exit 0; npm run lint in relay-worker -> exit 0; default run python unittest && sh relay-worker/scripts/gate.sh -> exit 0, 319 Python tests OK in 10.417 s, relay gate 29 checks passed"
+    },
+    {
+      "id": "environment-variable-name-canon-complete-repo-wi",
+      "title": "Environment variable name canon complete repo-wide scan (m338)",
+      "state": "done",
+      "opened": "2026-12-23T22:58:21Z",
+      "next": "Scan every repo file and add missing env names to config/env-names.txt.",
+      "route": "not started",
+      "owner": "freebuff",
+      "progress": [
+        {
+          "at": "2026-12-23T22:58:29Z",
+          "note": "freebuff: Claim m338: repo-wide environment variable name canon scan and drift check."
+        },
+        {
+          "at": "2026-12-23T23:04:25Z",
+          "note": "freebuff: Closed m338: widened env name canon from 56 to 114 entries (58 added) from a repo-wide scan, added cross-repo doc, widened drift test to 7 tests, updated both doc blocks and CHANGELOG."
+        }
+      ],
+      "closed": "2026-12-23T23:04:25Z",
+      "proof": "canon 56 -> 114 (113 exact names plus HONEYCOMB_TOKEN_<CELL>); 58 added names with file:line recorded in CHANGELOG; 313 files scanned, 0 skipped files, skipped dirs .git, relay-worker/node_modules, __pycache__, tests/__pycache__, relay-worker/.wrangler (absent .venv, dist, build); no .env.example exists in repo; tests.test_env_canon 7 tests baseline exit 0 at 15:02:11 PST; red proof temp .env.example, JS probe and workflow env key -> exit 1 at 15:02:12 PST reporting M338_FAKE_ENV_EXAMPLE (.env.example:1), M338_FAKE_CODE (m338_probe.js:1), M338_FAKE_WORKFLOW (.github/workflows/m338_probe.yml:4); removed -> exit 0 at 15:02:13 PST; npm run lint exit 0 at 15:02:29 PST; default run unittest discover 322 tests OK in 10.757 s started 15:02:29 PST and gate.sh exit 0 29 checks passed at 15:02:55 PST; no deploy, no secret value read or printed"
+    },
+    {
+      "id": "gate-ruff-clear-the-1018-ruff-findings",
+      "title": "Gate ruff: clear the 1018 ruff findings",
+      "state": "open",
+      "opened": "2026-12-18T20:01:25Z",
+      "next": "Run 'ruff check --no-cache --fix .' (fixes 879 of 1018), review the diff, then fix the rest by hand (EXE001 shebang without +x, BLE001 blind except, PLW1510 subprocess.run without check and the rest), rerun the strict unittest and relay gate, and commit file by file",
+      "route": "ruff 0.16.9 default rules over 59 files on main cdd5526: 1018 findings, top UP006 328, UP032 308, UP045 137, UP035 62, RUF100 41, EXE001 20; worst files honeycomb/router.py 83, honeycomb/drpc.py 54, honeycomb/cell_log.py 51",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 180
+    },
+    {
+      "id": "strict-audit-13-bare-except-pass-and-2-false-pos",
+      "title": "Strict audit: 13 bare except-pass and 2 false positives",
+      "state": "open",
+      "opened": "2026-12-18T20:01:25Z",
+      "next": "Give each of the 13 bare 'except: pass' a handled path or a one-line comment saying why (honeycomb_mcp_server.py 66, 78, 87, 301, 308, 319; honeycomb/cell_log.py 279; envfile.py 223; httpd.py 343, 349; vault.py 115; pickle_rick_terminal.py 27; scripts/_harness.py 91), then have Chenzo decide how the audit treats the two deliberate fixtures (see route)",
+      "route": "node .agents/handoff.mjs audit --all on claude/handoff-protocol: 13 silent errors in repo code, plus 2 false positives that are deliberate test data: relay-worker/test/fixtures/main-vp-release/malformed.json is malformed JSON on purpose (syntax row), and .agents/test/handoff.test.mjs:291 is the kit's own planted empty catch inside a string (kit file, byte-identical, must not be edited here)",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 60
+    },
+    {
+      "id": "final-pass-chaos-suite-tool-cannot-break",
+      "title": "Final pass: chaos-suite tool cannot break",
+      "state": "open",
+      "opened": "2026-12-19T01:28:31Z",
+      "next": "scripts/run_chaos_suite.py counts exit 2 as SKIP, so a missing scenario script (python exits 2: can't open file) still passes: with scripts/chaos/rate_limit_flood.py removed the suite printed '0 scenario(s) failed' and exited 0. Make a missing or unrunnable scenario FAIL (check each script exists before running; keep SKIP only for a scenario that says it skipped), then rerun 'final-pass <v> --agent freebuff --dry --only tools'",
+      "route": "not started",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 30
+    },
+    {
+      "id": "final-pass-mutants-survive-in-python-and-relay-c",
+      "title": "Final pass: mutants survive in Python and relay code",
+      "state": "open",
+      "opened": "2026-12-19T01:28:31Z",
+      "next": "python-unittest caught 29 of 57 mutants (51%, needs 80%): survivors in scripts/check_governance.py 3, scripts/_harness.py 3, honeycomb/updater.py 3, honeycomb/ui.py 3, honeycomb/vp.py 2, honeycomb/vault.py 2, honeycomb/scanner.py 2, honeycomb/router.py 2, scripts/supabase_audit.py 2, cells.py, drpc.py, httpd.py, ratelimit.py, check_checkpoints.py, accuracy.py 1 each (4 are docstring lines the kit should skip). relay-worker caught 29 of 39 (74%): src/core-page.js 3, src/core.js 2, scripts/report.mjs 2, worker-device.mjs, scripts/intent-preflight.mjs, scripts/main-vp-release.mjs 1 each. Run 'final-pass <v> --agent freebuff --dry --list --only tests' and add a test per surviving mutant",
+      "route": "not started",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 240
+    },
+    {
+      "id": "final-pass-20-code-files-no-test-names-1-without",
+      "title": "Final pass: 20 code files no test names, 1 without a purpose line",
+      "state": "open",
+      "opened": "2026-12-19T01:28:31Z",
+      "next": "No test names: honeycomb/__init__.py, honeycomb/memory.py (exercised through app.mcp and mock paths but never named), honeycomb/updater.py, pickle_rick_terminal.py, scripts/_harness.py, scripts/chaos/{port_collision,rate_limit_flood,sqlite_lock_storm}.py, scripts/check-rule-tests.mjs, scripts/check_agent_rules.py, scripts/check_governance.py, scripts/check_queue.py, scripts/run_chaos_suite.py, scripts/troubleshooting/{check_environment,free_port,repair_vault,verify_manifest_packages}.py, supabase/sql/{council_vote,council_vote_hash_fix,secrets_seed}.sql. No purpose line: scripts/chaos/rate_limit_flood.py (its docstring title has 3 words; the kit needs 4). Add a test that names each file, or a finalPass.untested reason Chenzo accepts",
+      "route": "not started",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 180
+    },
+    {
+      "id": "final-pass-125-doc-references-point-at-nothing",
+      "title": "Final pass: 125 doc references point at nothing",
+      "state": "open",
+      "opened": "2026-12-19T01:28:31Z",
+      "next": "125 paths or npm scripts named in 19 docs do not exist here: docs/ATTEMPTS-2026-12-18.md 51, docs/M125-MAINNET-BATCH-2026-12-18.md 22, docs/CONNECTIONS-2026-12-18.md 14, docs/COUNCIL.md 7 (npm run verify/replay/typecheck/check:secrets: no package.json here), CONTRIBUTING.md 4 + RELEASING.md 3 + AGENTS.md 1 + .agents/AGENTS-BLOCK.md 1 (FINAL.md, HANDOFF.md, provenance.json: exist only on final or are generated), README.md 3, and 11 more docs with 1 to 3. Most name files in sibling repos (buffy-workspace, aave-keeper-base): write those as repo/path or a link. Run 'final-pass <v> --agent freebuff --dry --list --only files'",
+      "route": "not started",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 120
+    },
+    {
+      "id": "ready-token-auth-on-mcp-chat-sse-beyond-loopback",
+      "title": "Ready: token auth on /mcp /chat /sse beyond loopback",
+      "state": "open",
+      "opened": "2026-12-19T04:33:50Z",
+      "next": "verify: new test in tests/test_honeycomb.py: POST /mcp with no token on a 0.0.0.0 bind answers 401, with the token 200; `python3 -m unittest discover -s tests` exits 0 · first step: Require a bearer token on POST /mcp, /chat, /messages and GET /sse whenever the bind is not loopback, and narrow CORS from `*` to the /ui origin",
+      "route": "READINESS.md R-SEC-1",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 120
+    },
+    {
+      "id": "ready-confine-scan-audit-and-update-to-allowed-r",
+      "title": "Ready: confine scan, audit and update to allowed roots",
+      "state": "open",
+      "opened": "2026-12-19T04:33:50Z",
+      "next": "verify: test: scan_directory of the env-file folder returns a refusal (isError true); unittest exits 0 · first step: Confine scan_directory, audit_code and perform_system_update to an allow-list of roots (the repo and configured folders)",
+      "route": "READINESS.md R-SEC-2",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 60
+    },
+    {
+      "id": "ready-relay-test-that-a-token-prefix-is-refused",
+      "title": "Ready: relay test that a token prefix is refused",
+      "state": "open",
+      "opened": "2026-12-19T04:33:50Z",
+      "next": "verify: rerun the mutant (drop `x.length !== y.length ||` in same()) on a copy: `sh relay-worker/scripts/gate.sh` must exit non-zero · first step: Add relay tests that a prefix of RELAY_TOKEN and a longer token are both refused (401)",
+      "route": "READINESS.md R-SEC-3",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 20
+    },
+    {
+      "id": "ready-build-the-fake-pem-in-test-cell-log-at-run",
+      "title": "Ready: build the fake PEM in test_cell_log at run time",
+      "state": "open",
+      "opened": "2026-12-19T04:33:50Z",
+      "next": "verify: `node .agents/handoff.mjs release-check <v> --no-gates` shows `✓ no secrets tracked` · first step: Build the fake RSA key block in tests/test_cell_log.py:34-38 from parts at run time (or allow-list that fixture in the kit's scan)",
+      "route": "READINESS.md R-SEC-4",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 15
+    },
+    {
+      "id": "ready-chenzo-turn-on-private-vulnerability-repor",
+      "title": "Ready (Chenzo): turn on private vulnerability reporting",
+      "state": "open",
+      "opened": "2026-12-19T04:33:50Z",
+      "next": "verify: repo Settings → Code security shows Private vulnerability reporting: Enabled · first step: Turn on GitHub private vulnerability reporting for the repo (Settings → Security)",
+      "route": "READINESS.md R-SEC-5",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 2
+    },
+    {
+      "id": "ready-chenzo-rotate-relay-and-supabase-tokens-on",
+      "title": "Ready (Chenzo): rotate relay and Supabase tokens once revenue starts",
+      "state": "open",
+      "opened": "2026-12-19T04:33:51Z",
+      "next": "verify: docs/RELAY-DEPLOY-ROLLBACK.md token section records the rotation date; old tokens answer 401 · first step: Rotate RELAY_TOKEN, the keeper token and the Supabase keys once Chronos makes money (his rule, 2026-11-24)",
+      "route": "READINESS.md R-SEC-6",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 30
+    },
+    {
+      "id": "ready-golden-vector-test-for-the-council-chain-h",
+      "title": "Ready: golden vector test for the council chain hash",
+      "state": "open",
+      "opened": "2026-12-19T04:33:51Z",
+      "next": "verify: mutant `prev_hash = ''` at the top of chain_hash() on a copy turns `python3 -m unittest discover -s tests` red · first step: Add a test that pins `chain_hash()` to a fixed vector computed by supabase/sql/council_vote.sql (prev hash, field order, text form)",
+      "route": "READINESS.md R-COR-2",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 30
+    },
+    {
+      "id": "ready-one-line-docstring-on-111-public-functions",
+      "title": "Ready: one-line docstring on 111 public functions",
+      "state": "open",
+      "opened": "2026-12-19T04:33:51Z",
+      "next": "verify: `node .agents/handoff.mjs final-pass x --agent claude --dry --only functions --list` lists 0 `function says nothing` · first step: Give each of the 111 public functions the kit lists a first line that says what it does",
+      "route": "READINESS.md R-COR-3",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 180
+    },
+    {
+      "id": "ready-a-test-that-calls-each-of-84-untested-publ",
+      "title": "Ready: a test that calls each of 84 untested public functions",
+      "state": "open",
+      "opened": "2026-12-19T04:33:51Z",
+      "next": "verify: same functions --list run shows 0 `no test calls` · first step: Write a test that calls each public function no test calls today (relay quoter-preflight and core-base first)",
+      "route": "READINESS.md R-COR-4",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 240
+    },
+    {
+      "id": "ready-kit-reads-sql-functions-and-skips-contract",
+      "title": "Ready: kit reads SQL functions and skips contract ABI names",
+      "state": "open",
+      "opened": "2026-12-19T04:33:51Z",
+      "next": "verify: functions --list shows 0 `is not defined` here · first step: Teach the kit's function check to read `create or replace function` in .sql and to skip on-chain ABI names (decimals(), slot0(), FLASHLOAN_PREMIUM_TOTAL() …); ship to every repo",
+      "route": "READINESS.md R-COR-5",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 60
+    },
+    {
+      "id": "ready-fix-the-16-encodingwarning-errors-in-the-s",
+      "title": "Ready: fix the 16 EncodingWarning errors in the strictest suite",
+      "state": "open",
+      "opened": "2026-12-19T04:33:51Z",
+      "next": "verify: `python3 -X dev -X warn_default_encoding -W error -m unittest discover -s tests` exits 0 · first step: Pass `encoding=` to every open()/subprocess text call the strictest suite trips on",
+      "route": "READINESS.md R-COR-6",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 45
+    },
+    {
+      "id": "ready-close-the-167-unclosed-sqlite-connections",
+      "title": "Ready: close the 167 unclosed SQLite connections",
+      "state": "open",
+      "opened": "2026-12-19T04:33:51Z",
+      "next": "verify: `python3 -X dev -m unittest discover -s tests 2>&1 | grep -c 'unclosed database'` prints 0 · first step: Close every sqlite3 connection the code and tests open (context managers), so the suite prints no ResourceWarning",
+      "route": "READINESS.md R-COR-7",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 60
+    },
+    {
+      "id": "ready-mypy-strict-and-pyright-strict-to-zero",
+      "title": "Ready: mypy strict and pyright strict to zero",
+      "state": "open",
+      "opened": "2026-12-19T04:33:51Z",
+      "next": "verify: on final: `mypy .` and `pyright` both exit 0 · first step: Bring `mypy-strict` and `pyright-strict` (final branch configs) to 0 errors, file by file",
+      "route": "READINESS.md R-COR-8",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 600
+    },
+    {
+      "id": "ready-reject-unknown-tool-arguments-and-enforce-",
+      "title": "Ready: reject unknown tool arguments and enforce maximum",
+      "state": "open",
+      "opened": "2026-12-19T04:33:52Z",
+      "next": "verify: test: tools/call scan_directory with `max_file` (typo) returns isError true; unittest exits 0 · first step: Make check_arguments refuse an argument the tool does not declare and enforce `maximum`",
+      "route": "READINESS.md R-COR-10",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 45
+    },
+    {
+      "id": "ready-relay-gate-syntax-pass-must-catch-esm-erro",
+      "title": "Ready: relay gate syntax pass must catch ESM errors",
+      "state": "open",
+      "opened": "2026-12-19T04:33:52Z",
+      "next": "verify: write `export function evaluateIntent( {` into a copy's src/intent-gate.js: the gate must fail at step 1, not step 13 · first step: In relay-worker/scripts/gate.sh step 1, check ES module .js files with `node --input-type=module --check < file`",
+      "route": "READINESS.md R-MAIN-1",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 20
+    },
+    {
+      "id": "ready-chenzo-deploy-the-current-relay-tree",
+      "title": "Ready (Chenzo): deploy the current relay tree",
+      "state": "open",
+      "opened": "2026-12-19T04:33:52Z",
+      "next": "verify: the route probe in docs/RELAY-LIVE-VS-MAIN.md shows 19 of 19 route method pairs live · first step: Deploy the relay with the one-line command in docs/RELAY-LIVE-VS-MAIN.md after `sh relay-worker/scripts/gate.sh` exits 0",
+      "route": "READINESS.md R-MAIN-2",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 15
+    },
+    {
+      "id": "ready-chenzo-authenticated-smoke-test-of-the-liv",
+      "title": "Ready (Chenzo): authenticated smoke test of the live relay",
+      "state": "open",
+      "opened": "2026-12-19T04:33:52Z",
+      "next": "verify: relay-worker/MAINNET.md rows `Live behind-auth features` and `Live KV and AI bindings` turn GREEN with a date · first step: After deploy, run the behind-auth smoke test and one KV write and one /ai call with RELAY_TOKEN in a header",
+      "route": "READINESS.md R-MAIN-3",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 20
+    },
+    {
+      "id": "ready-chenzo-set-the-phone-push-and-daily-mail-s",
+      "title": "Ready (Chenzo): set the phone push and daily mail secrets",
+      "state": "open",
+      "opened": "2026-12-19T04:33:52Z",
+      "next": "verify: MAINNET.md rows `Live phone push` and `Live daily mail` GREEN with a date; one push and one mail received · first step: Set NTFY_TOPIC, RESEND_API_KEY and REPORT_TO on the Worker, send one test alert and call POST /report once",
+      "route": "READINESS.md R-MAIN-4",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 20
+    },
+    {
+      "id": "ready-chenzo-apply-the-supabase-sql-and-run-writ",
+      "title": "Ready (Chenzo): apply the Supabase SQL and run write-test.sh",
+      "state": "open",
+      "opened": "2026-12-19T04:33:52Z",
+      "next": "verify: write-test.sh exits 0; MAINNET.md row `Supabase edge function and SQL` GREEN · first step: Apply supabase/sql (000_migrations, secrets, cell_log, council_vote, council_vote_hash_fix) and run `sh relay-worker/scripts/write-test.sh`",
+      "route": "READINESS.md R-MAIN-5",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 30
+    },
+    {
+      "id": "ready-chenzo-one-relay-rollback-drill",
+      "title": "Ready (Chenzo): one relay rollback drill",
+      "state": "open",
+      "opened": "2026-12-19T04:33:53Z",
+      "next": "verify: MAINNET.md row `Rollback of the Worker` GREEN with both version ids · first step: Record the live Worker version, roll back once with wrangler, check, and roll forward (docs/RELAY-DEPLOY-ROLLBACK.md)",
+      "route": "READINESS.md R-MAIN-6",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 20
+    },
+    {
+      "id": "ready-chenzo-one-live-drpc-call-with-his-token",
+      "title": "Ready (Chenzo): one live dRPC call with his token",
+      "state": "open",
+      "opened": "2026-12-19T04:33:53Z",
+      "next": "verify: README `Still not proven` list loses the dRPC line, with the date and the call's result · first step: On vdizzle, with the dRPC tokens in ~/.config/honeycomb/honeycomb.env, run one read-only dRPC call through the server",
+      "route": "READINESS.md R-MAIN-7",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 10
+    },
+    {
+      "id": "ready-every-kit-tool-check-runs-with-no-outside-",
+      "title": "Ready: every kit tool check runs with no outside network",
+      "state": "open",
+      "opened": "2026-12-19T04:33:53Z",
+      "next": "verify: run `final-pass x --dry --only tools` with only loopback up: same 8 ✓ and 0 outbound connections · first step: Find which tool check dialled public Base RPC hosts during `final-pass --only tools` and make it use fixtures only",
+      "route": "READINESS.md R-MAIN-8",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 45
+    },
+    {
+      "id": "ready-chenzo-install-on-vdizzle-and-prove-it-sur",
+      "title": "Ready (Chenzo): install on vdizzle and prove it survives a reboot",
+      "state": "open",
+      "opened": "2026-12-19T04:33:53Z",
+      "next": "verify: after reboot: `systemctl --user is-active honeycomb` prints active and `curl -s 127.0.0.1:8080/health` answers 200 · first step: Run install.sh on vdizzle, enable lingering, reboot, and check the service came back",
+      "route": "READINESS.md R-OPS-1",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 20
+    },
+    {
+      "id": "ready-nightly-vault-backup-with-a-tested-restore",
+      "title": "Ready: nightly vault backup with a tested restore",
+      "state": "open",
+      "opened": "2026-12-19T04:33:53Z",
+      "next": "verify: test: back up, delete, restore, `PRAGMA integrity_check` → ok; unittest exits 0 · first step: Add a vault backup (sqlite3 backup API to a dated file, keep N) and a restore command, with a test that restores and runs integrity_check",
+      "route": "READINESS.md R-OPS-2",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 60
+    },
+    {
+      "id": "ready-export-script-for-the-relay-kv-mailbox",
+      "title": "Ready: export script for the relay KV mailbox",
+      "state": "open",
+      "opened": "2026-12-19T04:33:53Z",
+      "next": "verify: test passes in the gate; MAINNET.md row `Backup of KV mailbox` no longer RED · first step: Write a read-only KV export script and a test against the fake KV; Chenzo chooses where copies are kept",
+      "route": "READINESS.md R-OPS-3",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 60
+    },
+    {
+      "id": "ready-chenzo-build-and-run-the-docker-image-once",
+      "title": "Ready (Chenzo): build and run the Docker image once",
+      "state": "open",
+      "opened": "2026-12-19T04:33:53Z",
+      "next": "verify: `docker compose ps` shows healthy; `/health` 200 · first step: On a host with Docker, `docker compose up -d` and check the container's healthcheck",
+      "route": "READINESS.md R-OPS-4",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 20
+    },
+    {
+      "id": "ready-one-runbook-for-the-server",
+      "title": "Ready: one runbook for the server",
+      "state": "open",
+      "opened": "2026-12-19T04:33:54Z",
+      "next": "verify: `final-pass x --dry --only files --list` shows no missing path in RUNBOOK.md, and a test runs each read-only command · first step: Write RUNBOOK.md: start, stop, restart, logs, port failover, vault repair, update and rollback of a bad update, with each command real",
+      "route": "READINESS.md R-OPS-5",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 60
+    },
+    {
+      "id": "ready-chenzo-open-ui-on-his-phone-once",
+      "title": "Ready (Chenzo): open /ui on his phone once",
+      "state": "open",
+      "opened": "2026-12-19T04:33:54Z",
+      "next": "verify: README `Still not proven` list loses the phone line · first step: Open http://<lan-ip>:8080/ui on the phone and run one `scan` and one `status`",
+      "route": "READINESS.md R-OPS-6",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 5
+    },
+    {
+      "id": "ready-chenzo-unlock-github-actions-billing",
+      "title": "Ready (Chenzo): unlock GitHub Actions billing",
+      "state": "open",
+      "opened": "2026-12-19T04:33:54Z",
+      "next": "verify: the pull request's Checks tab shows verify and relay completed green · first step: Clear the Actions billing lock so verify.yml and relay.yml run on every push and pull request",
+      "route": "READINESS.md R-REL-1",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 10
+    },
+    {
+      "id": "ready-chenzo-merge-pull-request-4",
+      "title": "Ready (Chenzo): merge pull request 4",
+      "state": "open",
+      "opened": "2026-12-19T04:33:54Z",
+      "next": "verify: `git merge-base --is-ancestor <PR head> origin/main` exits 0 · first step: Review and merge PR #4 (kit 1.2.0 and this readiness list) into main",
+      "route": "READINESS.md R-REL-2",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 5
+    },
+    {
+      "id": "ready-first-tagged-release-that-passes-release-c",
+      "title": "Ready: first tagged release that passes release-check",
+      "state": "open",
+      "opened": "2026-12-19T04:33:54Z",
+      "next": "verify: `node .agents/handoff.mjs release-check <x.y.z>` exits 0 with gates · first step: Add a `## [x.y.z] - date` CHANGELOG section, record Claude's final pass, run release-finish and tag",
+      "route": "READINESS.md R-REL-3",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 60
+    },
+    {
+      "id": "ready-freebuff-commits-carry-the-handoff-trailer",
+      "title": "Ready: Freebuff commits carry the handoff trailers",
+      "state": "open",
+      "opened": "2026-12-19T04:33:54Z",
+      "next": "verify: release-check row `every commit handed off` ✓ for commits after the fix · first step: Run `node .agents/handoff.mjs start --agent freebuff --device <name>` in Freebuff's clone so its commits go through the hooks",
+      "route": "READINESS.md R-REL-4",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 10
+    },
+    {
+      "id": "ready-metrics-counters-for-requests-refusals-and",
+      "title": "Ready: /metrics counters for requests, refusals and 429s",
+      "state": "open",
+      "opened": "2026-12-19T04:33:54Z",
+      "next": "verify: test: two /chat calls and one refusal move the counters by 2 and 1 · first step: Expose request, refusal, 422, 429 and vault-error counters at GET /metrics (text format)",
+      "route": "READINESS.md R-OBS-1",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 60
+    },
+    {
+      "id": "ready-alert-through-the-relay-when-the-server-is",
+      "title": "Ready: alert through the relay when the server is down",
+      "state": "open",
+      "opened": "2026-12-19T04:33:55Z",
+      "next": "verify: test with a fake relay: stopped server → one alert, restored → one recovery note · first step: Add a watchdog (timer) that posts to the relay /alert when /health fails twice, tested against a fake relay",
+      "route": "READINESS.md R-OBS-2",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 60
+    },
+    {
+      "id": "ready-chenzo-choose-a-licence",
+      "title": "Ready (Chenzo): choose a licence",
+      "state": "open",
+      "opened": "2026-12-19T04:33:55Z",
+      "next": "verify: release-check row `file LICENSE` ✓ · first step: Pick a licence (or `All rights reserved`) and add LICENSE",
+      "route": "READINESS.md R-DOC-1",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 10
+    },
+    {
+      "id": "ready-fix-stale-counts-in-readme-and-mainnet-md",
+      "title": "Ready: fix stale counts in README and MAINNET.md",
+      "state": "open",
+      "opened": "2026-12-19T04:33:55Z",
+      "next": "verify: change either number on a copy: `python3 -m unittest discover -s tests` or the relay gate goes red · first step: Update README `Ran 309 tests` (315 today) and MAINNET.md `syntax pass plus twelve checks` (15 today), and extend the doc-count test to cover both",
+      "route": "READINESS.md R-DOC-2",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 30
+    },
+    {
+      "id": "ready-chenzo-approve-the-final-md-goal-text",
+      "title": "Ready (Chenzo): approve the FINAL.md goal text",
+      "state": "open",
+      "opened": "2026-12-19T04:33:55Z",
+      "next": "verify: FINAL.md no longer says `Draft for Chenzo to edit` · first step: Read and approve or edit Goal, Objective, Vision and Definition of finished in FINAL.md on claude/final-kit-1.1.0",
+      "route": "READINESS.md R-DOC-5",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 15
+    },
+    {
+      "id": "ready-chenzo-decide-on-terms-for-anyone-else-usi",
+      "title": "Ready (Chenzo): decide on terms for anyone else using /ui",
+      "state": "open",
+      "opened": "2026-12-19T04:33:55Z",
+      "next": "verify: a TERMS.md (or a line in README saying single-owner use only) · first step: Decide whether /ui and the MCP endpoint will ever serve anyone but him; if yes, add terms and a privacy note",
+      "route": "READINESS.md R-DOC-6",
+      "owner": "claude",
+      "progress": [],
+      "estimateMin": 15
+    },
+    {
+      "id": "add-get-errors-to-the-live-relay-for-the-one-err",
+      "title": "Add GET /errors to the live relay for the one error path (m262)",
+      "state": "open",
+      "opened": "2026-12-22T03:09:40Z",
+      "next": "Chenzo adds CLOUDFLARE_API_TOKEN and Worker SUPABASE_URL plus a Supabase service key, deploys honeycomb-relay, and proves /errors 401/401/200.",
+      "route": "not started",
+      "owner": "freebuff",
+      "progress": [
+        {
+          "at": "2026-12-22T03:09:45Z",
+          "note": "freebuff: Claimed m262 to add GET /errors to the relay Worker source."
+        },
+        {
+          "at": "2026-12-22T03:10:17Z",
+          "note": "freebuff: Added read-only GET /errors?since=<ISO> to the relay Worker source, newest first from public.error_log with cell_log fallback, RELAY_TOKEN auth, SUPABASE_URL plus a Supabase service key, docs and policy disclosure, and test/errors-route.test.mjs in the gate."
+        }
+      ],
+      "claim": {
+        "agent": "freebuff",
+        "device": "freebuff-cloud",
+        "branch": "main",
+        "at": "2026-12-22T03:10:17Z",
+        "expires": "2026-12-22T07:10:17Z"
+      }
+    }
+  ]
+}

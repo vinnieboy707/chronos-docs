@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "_about": "Five indicators from guide Part 7. Spam needs positive evidence; conflicts go to human review.",
+  "brands": {
+    "mastercard": [
+      "mastercard.com"
+    ],
+    "american express": [
+      "americanexpress.com",
+      "aexp.com"
+    ],
+    "equifax": [
+      "equifax.com"
+    ],
+    "experian": [
+      "experian.com"
+    ],
+    "transunion": [
+      "transunion.com"
+    ]
+  },
+  "lookalike_max_distance": 2,
+  "repeat_threshold": 3,
+  "application_status_phrases": [
+    "awaiting your next step",
+    "complete your application",
+    "finish your application",
+    "your application is pending",
+    "you're pre-approved",
+    "you are pre-approved",
+    "pre-qualified"
+  ],
+  "credit_builder_phrases": [
+    "secured card",
+    "secured credit card",
+    "credit builder",
+    "credit-builder",
+    "build your credit",
+    "boost your score",
+    "raise your credit score"
+  ],
+  "partner_local_parts": [
+    "partners",
+    "partner",
+    "offers",
+    "promo",
+    "promotions",
+    "marketing",
+    "deals"
+  ],
+  "partner_subdomain_prefixes": [
+    "iemail",
+    "email",
+    "e-mail",
+    "mail",
+    "news",
+    "offers",
+    "promo",
+    "mkt",
+    "e"
+  ],
+  "marketplace_blast_phrases": [
+    "loans for as little as",
+    "loans as low as",
+    "get up to",
+    "you may qualify",
+    "see your offers",
+    "check your rate in minutes",
+    "funds as soon as"
+  ],
+  "underwriter_phrases": [
+    "underwriter",
+    "underwriting",
+    "loan officer",
+    "funding specialist",
+    "funding advisor",
+    "your submitted application",
+    "the application you submitted",
+    "re: your application",
+    "support team regarding your application"
+  ],
+  "application_id_patterns": [
+    "\\b(?:application|app|loan|file)\\s*(?:id|no\\.?|number|#)\\s*[:#]?\\s*(?=[A-Z0-9-]{5,}\\b)[A-Z-]*\\d[A-Z0-9-]*\\b"
+  ],
+  "reference_patterns": [
+    "\\b(?:reference|ref|account|acct)\\s*(?:id|no\\.?|number|#)?\\s*[:#]?\\s*(?=[A-Z0-9-]{6,}\\b)[A-Z-]*\\d[A-Z0-9-]*\\b"
+  ],
+  "collection_phrases": [
+    "collection agency",
+    "debt collector",
+    "attempt to collect a debt",
+    "original creditor",
+    "past due balance",
+    "charged off",
+    "charge-off"
+  ],
+  "bureau_domains": [
+    "equifax.com",
+    "experian.com",
+    "transunion.com"
+  ],
+  "bureau_monitoring_phrases": [
+    "credit score",
+    "credit report",
+    "credit monitoring",
+    "score update",
+    "alert"
+  ],
+  "bureau_escalation_phrases": [
+    "hard inquiry",
+    "new account opened",
+    "unrecognized account",
+    "account you may not recognize"
+  ],
+  "green_list_domains": []
+}
