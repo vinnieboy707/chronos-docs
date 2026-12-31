@@ -1,3 +1,4 @@
+// PURPOSE: Operator script that runs test docs for chronos-docs.
 // Repo checks for chronos-docs: docs pages, schema policy, read-only rule, vocabulary.
 // Run: node --test scripts/test-docs.mjs
 import test from 'node:test';

@@ -1,3 +1,4 @@
+// PURPOSE: Operator script that runs test conformance for chronos-docs.
 // Test wrapper around the conformance check: fails when any rule is broken.
 // Run: node --test scripts/test-conformance.mjs
 import test from 'node:test';

@@ -4,7 +4,7 @@
 
 Repository purpose: Public no-login docs site for Chronos published with GitHub Pages, and the downloadable USB bundle.
 
-Counts: 40 active, 0 unused (archived), 0 orphaned, 588 duplicate, 0 missing; 0 external.
+Counts: 47 active, 0 unused (archived), 0 orphaned, 588 duplicate, 0 missing; 0 external.
 
 Status key: active = referenced and used; unused = dead and archived under archive/; orphaned = defined here with no caller or reader; duplicate = copy of another file or repo; missing = expected but absent.
 
@@ -12,6 +12,7 @@ Status key: active = referenced and used; unused = dead and archived under archi
 | --- | --- | --- | --- |
 | `.nojekyll` | Nojekyll module or file in chronos-docs. | active | used: referenced by the repository. |
 | `README.md` | Main overview, setup and operating guide for chronos-docs. | active | used: referenced by the repository. |
+| `aave-health/index.html` | Index module or file in chronos-docs. | active | used: referenced by the repository. |
 | `admin.html` | Admin module or file in chronos-docs. | active | used: referenced by the repository. |
 | `app/api/telemetry` | Telemetry module or file in chronos-docs. | active | used: referenced by the repository. |
 | `app/app.js` | App module or file in chronos-docs. | active | used: referenced by the repository. |
@@ -25,17 +26,23 @@ Status key: active = referenced and used; unused = dead and archived under archi
 | `assets/chronos.css` | Chronos — one design system for every surface. Ivory on ink, one gold accent, hairline rules, generous air. | active | used: referenced by the repository. |
 | `assets/palette.js` | Two small conveniences shared by every page: a command palette on ⌘K / Ctrl+K, and copy buttons on code blocks. | active | used: referenced by the repository. |
 | `assets/walkthrough.js` | Walkthrough module or file in chronos-docs. | active | used: referenced by the repository. |
+| `check_all.sh` | One command for chronos-docs: runs every check and exits non-zero on any failure or warning. | active | used: referenced by the repository. |
 | `chronos-docs-2026-12-06.zip` | Archive or binary asset chronos-docs-2026-12-06.zip stored in chronos-docs. | active | used: referenced by the repository. |
+| `docs/COVERAGE_MAP.md` | Documents Coverage map — chronos-docs. | active | used: referenced by the repository. |
 | `docs/FILE_PURPOSES.md` | Generated index of every file's purpose and status in this repository. | active | used: generated index of every tracked file. |
+| `docs/VOCABULARY.md` | Documents Vocabulary — chronos-docs. | active | used: referenced by the repository. |
 | `docs/agents-rules.json` | JSON data or configuration for agents rules in chronos-docs. | active | used: referenced by the repository. |
 | `docs/file-purposes.json` | Configuration for the purpose index and file verdicts. | active | used: referenced by the repository. |
 | `index.html` | Index module or file in chronos-docs. | active | used: referenced by the repository. |
 | `report.html` | Report module or file in chronos-docs. | active | used: referenced by the repository. |
 | `report.json` | JSON data or configuration for report in chronos-docs. | active | used: referenced by the repository. |
-| `scripts/agents_rules.py` | Operator script that runs agents rules for chronos-docs. | active | used: referenced by the repository. |
+| `scripts/agents_rules.py` | Check each repository against the machine-checkable rules in its root AGENTS.md and fail on any break. | active | used: referenced by the repository. |
 | `scripts/build-report.mjs` | Operator script that runs build report for chronos-docs. | active | used: referenced by the repository. |
+| `scripts/conformance.mjs` | Operator script that runs conformance for chronos-docs. | active | used: referenced by the repository. |
 | `scripts/file_purposes.py` | Operator script that runs file purposes for chronos-docs. | active | used: referenced by the repository. |
 | `scripts/onboarding-progress.sql` | Operator script that runs onboarding progress for chronos-docs. | active | used: referenced by the repository. |
+| `scripts/test-conformance.mjs` | Operator script that runs test conformance for chronos-docs. | active | used: referenced by the repository. |
+| `scripts/test-docs.mjs` | Operator script that runs test docs for chronos-docs. | active | used: referenced by the repository. |
 | `scripts/test-onboarding.mjs` | Operator script that runs test onboarding for chronos-docs. | active | used: referenced by the repository. |
 | `status.json` | JSON data or configuration for status in chronos-docs. | active | used: referenced by the repository. |
 | `tests/purpose-rules.test.mjs` | Fail when a source file lacks a purpose line or an active file is unreferenced, and when the repository breaks an AGENTS.md rule. | active | used: referenced by the repository. |

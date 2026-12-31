@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// PURPOSE: Operator script that runs conformance for chronos-docs.
 // Conformance check for chronos-docs.
 // Reads AGENTS.md rules (the shared standard in this repo has no local AGENTS.md, so the
 // canonical numbered list from the root AGENTS.md, R01-R55, is used and marked so below),

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# PURPOSE: One command for chronos-docs: runs every check and exits non-zero on any failure or warning.
 # One command for chronos-docs: runs every check and exits non-zero on any failure or warning.
 set -euo pipefail
 cd "$(dirname "$0")"

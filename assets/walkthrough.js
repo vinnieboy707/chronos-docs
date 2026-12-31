@@ -1,3 +1,4 @@
+// PURPOSE: Walkthrough module or file in chronos-docs.
 (function () {
   'use strict';
   var KEY = 'chronos.onboarding.v1';
