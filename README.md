@@ -1,5 +1,10 @@
 # Chronos docs
 
+> **Purpose (plain words):** The public, no-login docs site for Chronos, published with GitHub Pages: an overview, generated reports, a walkthrough, and the onboarding page that lets Chenzo save setup progress for the phone console. It also hosts the downloadable USB bundle at `usb/out/`.
+>
+> **Status, verified 2026-12-31:** **WORKING and deployed.** Check: `node scripts/test-onboarding.mjs` exit 0. Live: `https://vinnieboy707.github.io/chronos-docs/` (HTTP 200), console web app `https://vinnieboy707.github.io/chronos-docs/app/` (HTTP 200).
+> **USB page:** https://vinnieboy707.github.io/chronos-docs/usb/out/INDEX.html
+
 Generated documentation and reports for the Chronos console, published with GitHub Pages.
 
 **This repository contains no secret keys and no credentials.** It exists because GitHub Pages
