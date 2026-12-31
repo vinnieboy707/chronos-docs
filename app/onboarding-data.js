@@ -1,3 +1,4 @@
+// PURPOSE: Chronos onboarding: step data, copy helpers and progress rules.
 /* Chronos onboarding: step data, copy helpers and progress rules.
  * Shared by the browser page (window.ChronosOnboarding) and the Node test (module.exports).
  * Read-only for money: no sends, no money moves, no key reads. No secret value is stored here.

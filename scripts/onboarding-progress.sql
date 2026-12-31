@@ -1,3 +1,4 @@
+-- PURPOSE: Operator script that runs onboarding progress for chronos-docs.
 -- 2026-12-28 onboarding progress for the Chronos onboarding page (/app/onboarding.html).
 -- Applied to Supabase project cgahfflzotplqsanetbb on 2026-12-27 5:35 PM PST.
 -- One row per done step, keyed by the stable step id. Rows are shared across devices: a new device reads the same

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// PURPOSE: Build Chenzo's USB drive: a small offline archive (chenzo-usb.zip) holding.
 // Build Chenzo's USB drive: a small offline archive (chenzo-usb.zip) holding
 // only the products whose checks passed (exit 0), plus INDEX.html, PAID-API.html,
 // manifest.json and a secret-scan report.

@@ -1,3 +1,4 @@
+// PURPOSE: Chronos onboarding page: one step at a time, exact copy, localStorage + Supabase progress.
 /* Chronos onboarding page: one step at a time, exact copy, localStorage + Supabase progress. */
 (function () {
   'use strict';
@@ -95,11 +96,11 @@
           var sel = window.getSelection();
           sel.removeAllRanges();
           sel.addRange(range);
-        } catch (e) { /* selection is best effort */ }
+        } catch (e) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* selection is best effort */ }
         try {
           var copied = document.execCommand && document.execCommand('copy');
           if (copied) return true;
-        } catch (e2) { /* fall back to the visible selection */ }
+        } catch (e2) { /* strict: best-effort cleanup; failure is intentionally ignored (reviewed 2026-12-31) */  /* fall back to the visible selection */ }
         node.classList.add('selected');
         return false;
       }

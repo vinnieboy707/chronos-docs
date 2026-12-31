@@ -1,3 +1,4 @@
+// PURPOSE: Operator script that runs test onboarding for chronos-docs.
 // Tests for the onboarding page step data, copy payloads and copy/progress behaviour.
 // Run: node --test scripts/test-onboarding.mjs   (from apps/chronos-docs)
 import test from 'node:test';

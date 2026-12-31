@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// PURPOSE: Tests for the USB builder. Run: node usb/test-usb.mjs.
 // Tests for the USB builder. Run: node usb/test-usb.mjs
 //
 // 1. A secret placed in a file makes the scan fail (and the builder refuses to zip).

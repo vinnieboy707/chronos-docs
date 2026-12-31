@@ -76,3 +76,10 @@ Served from the `main` branch, repository root, by GitHub Pages. `.nojekyll` kee
 
 Nothing here is a substitute for the gate. The walkthrough describes how a release is verified; the report records
 what one verification actually produced; neither replaces running the gate on the machine that pushes.
+
+## Checks
+
+- File purposes: `python3 scripts/file_purposes.py --check`
+- AGENTS rules: `python3 scripts/agents_rules.py --check`
+- Purpose and rule test: `node --test tests/purpose-rules.test.mjs`
+- USB bundle test: `node --test usb/test-usb.mjs`

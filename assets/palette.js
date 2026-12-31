@@ -1,3 +1,4 @@
+// PURPOSE: Two small conveniences shared by every page: a command palette on ⌘K / Ctrl+K, and copy buttons on code blocks.
 /* Two small conveniences shared by every page: a command palette on ⌘K / Ctrl+K, and copy buttons on code blocks.
    No dependencies, no network, no tracking. */
 (function () {

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// PURPOSE: Operator script that runs build report for chronos-docs.
 // Generates report.html from report.json. No dependencies, no network, no secrets:
 // the only input is the JSON summary beside this script.
 import { readFileSync, writeFileSync } from 'node:fs';
