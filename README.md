@@ -5,6 +5,12 @@
 > **Status, verified 2026-12-31:** **WORKING and deployed.** Check: `node scripts/test-onboarding.mjs` exit 0. Live: `https://vinnieboy707.github.io/chronos-docs/` (HTTP 200), console web app `https://vinnieboy707.github.io/chronos-docs/app/` (HTTP 200).
 > **USB page:** https://vinnieboy707.github.io/chronos-docs/usb/out/INDEX.html
 
+## How to use (beginner)
+
+1. Open the live pages: https://vinnieboy707.github.io/chronos-docs/ and https://vinnieboy707.github.io/chronos-docs/app/onboarding.html
+2. To check the pages on your computer, run `node scripts/test-onboarding.mjs` in this folder. It must exit 0.
+3. To rebuild the report after editing `report.json`, run `node scripts/build-report.mjs`.
+
 Generated documentation and reports for the Chronos console, published with GitHub Pages.
 
 **This repository contains no secret keys and no credentials.** It exists because GitHub Pages
