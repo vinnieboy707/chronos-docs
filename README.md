@@ -4,6 +4,8 @@
 >
 > **Status, verified 2026-12-31:** **WORKING and deployed.** Check: `node scripts/test-onboarding.mjs` exit 0. Live: `https://vinnieboy707.github.io/chronos-docs/` (HTTP 200), console web app `https://vinnieboy707.github.io/chronos-docs/app/` (HTTP 200).
 > **USB page:** https://vinnieboy707.github.io/chronos-docs/usb/out/INDEX.html
+>
+> **The word "complete":** a project, file or item is complete only when its full check ran on the current code, exited 0, and showed every test passed, strict lint clean, strict TypeScript clean and strict Python clean (each where this repo uses that language or tool). See `docs/VOCABULARY.md`.
 
 ## How to use (beginner)
 

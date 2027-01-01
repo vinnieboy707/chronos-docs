@@ -28,6 +28,11 @@ Every term names the file and token of the test that fails when the term stops b
 - Source: root AGENTS.md R27 ("Every terminal command names its machine").
 - Enforced by: `scripts/test-onboarding.mjs` :: `for (const c of step('mainnet-deploy').copies) assert.equal(c.machine, 'PHONE (Termux)')`
 
+## Term: complete
+- Plain meaning: a project, file or item is complete only when its full check ran on the current code, exited 0, and showed every test passed, strict lint clean, strict TypeScript clean and strict Python clean (each where this repo uses that language or tool). A check that was not run, was skipped, or did not exit 0 means not complete. A code change after the check makes the claim out of date until the check is run again.
+- Source: the audit rule of January 1, 2027; README.md "Status, verified"; `usb/README.md` "Rules the builder enforces" rule 1.
+- Enforced by: `scripts/test-docs.mjs` :: `complete means the full check ran and exited 0`
+
 ## Term: USB bundle
 - Plain meaning: an offline zip archive (`usb/out/chenzo-usb.zip`) that holds the products whose checks exited 0 and a plain-words index page.
 - Source: `usb/README.md` "Rules the builder enforces".

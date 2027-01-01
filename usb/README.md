@@ -22,7 +22,7 @@ Unzip it, then open `INDEX.html` in any browser. It works offline and needs no s
 
 ## Rules the builder enforces
 
-1. A product is `working` only when every check ran and exited 0. Only working products are copied to `works/`.
+1. A product is `working` only when every check ran and exited 0. Only working products are copied to `works/`. This is the repo's meaning of complete (`docs/VOCABULARY.md`): its full check ran on the current code, exited 0, showed every test passed, and strict lint, strict TypeScript and strict Python were clean (each where the product uses it). A skipped or failed check means not complete.
 2. Every text file is scanned for keys, tokens, passwords, JWTs, PEM blocks and raw private keys before zipping. One finding fails the build and deletes the zip. The zip is then unpacked and scanned again, entry by entry.
 3. `.git`, `node_modules` and `__pycache__` are never copied.
 4. The zip must stay under 24 MB.

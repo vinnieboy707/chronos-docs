@@ -69,6 +69,41 @@ export const RULES = {
   R54: 'One command runs all checks and exits non-zero on failure or warning',
   R55: 'Product held to the AGENTS.md standard and README purpose header kept',
 };
+// The strict meaning of "complete" (docs/VOCABULARY.md). Every clause is required;
+// removing one must break R52.
+export const COMPLETE_CLAUSES = [
+  ['ran on the current code', /ran on the current code/i],
+  ['exit 0', /exit(?:ed)? 0/i],
+  ['every test passed', /(?:every|all) tests? pass(?:ed|es)?/i],
+  ['strict lint', /strict lint/i],
+  ['strict TypeScript', /strict TypeScript/i],
+  ['strict Python', /strict Python/i],
+];
+
+/** Problems in the `complete` vocabulary entry; a missing clause is a failure. */
+export function completeDefinitionProblems(vocab) {
+  const blocks = vocab.split(/^## Term: /m).slice(1);
+  const block = blocks.find((b) => b.startsWith('complete\n'));
+  if (!block) return ['docs/VOCABULARY.md has no complete term'];
+  const problems = [];
+  for (const [name, re] of COMPLETE_CLAUSES) {
+    if (!re.test(block)) problems.push('complete definition lost clause: ' + name);
+  }
+  return problems;
+}
+
+/** A status line that says complete must name the full check and its exit 0 result. */
+export function completionClaimProblems(text, where = 'README.md') {
+  const problems = [];
+  for (const line of text.split('\n')) {
+    if (!/^>\s*\*\*Status/.test(line) && !/^status\s*:/i.test(line)) continue;
+    if (/\bcomplete\b/i.test(line) && !/exit(?:ed)? 0/i.test(line)) {
+      problems.push(where + ': status claims complete without exit 0 evidence');
+    }
+  }
+  return problems;
+}
+
 const ROOT_FILES_ALLOWED = new Set([
   '.nojekyll', 'README.md', 'admin.html', 'chronos-docs-2026-12-06.zip', 'index.html',
   'report.html', 'report.json', 'status.json', 'walkthrough.html', 'check_all.sh',
@@ -222,6 +257,8 @@ export function runConformance() {
     if (!exists(file)) { vocabProblems.push(name + ': enforcing file missing ' + file); continue; }
     if (token && !read(file).includes(token)) vocabProblems.push(name + ': token "' + token + '" not found in ' + file);
   }
+  vocabProblems.push(...completeDefinitionProblems(vocab));
+  vocabProblems.push(...completionClaimProblems(readme));
   if (vocabProblems.length === 0) ok('R52'); else bad('R52', vocabProblems.join('; '));
 
   // R53: this script and its test exist.

@@ -7,6 +7,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { completeDefinitionProblems, completionClaimProblems } from './conformance.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
@@ -132,7 +133,7 @@ test('vocabulary terms each carry a plain meaning, a source and an enforcing tok
   const vocab = read('docs/VOCABULARY.md');
   const blocks = vocab.split(/^## Term: /m).slice(1);
   assert.ok(blocks.length >= 8, 'expected at least 8 vocabulary terms');
-  for (const term of ['Chronos', 'publishable key', 'onboarding step', 'FAILED', 'machine tag', 'USB bundle', 'no-send rule']) {
+  for (const term of ['Chronos', 'publishable key', 'onboarding step', 'FAILED', 'machine tag', 'USB bundle', 'no-send rule', 'complete']) {
     assert.ok(blocks.some((b) => b.startsWith(term + '\n')), 'missing term ' + term);
   }
   for (const block of blocks) {
@@ -144,6 +145,19 @@ test('vocabulary terms each carry a plain meaning, a source and an enforcing tok
     assert.ok(existsSync(join(ROOT, m[1])), name + ': enforcing file missing ' + m[1]);
     if (m[2]) assert.ok(read(m[1]).includes(m[2]), name + ': enforcing token not found');
   }
+});
+
+test('complete means the full check ran and exited 0', () => {
+  const vocab = read('docs/VOCABULARY.md');
+  assert.deepEqual(completeDefinitionProblems(vocab), [], 'complete definition must carry every clause');
+  const weakened = vocab.replace(/exit(?:ed)? 0/gi, 'was seen');
+  assert.notEqual(weakened, vocab, 'fixture must remove the exit 0 clause');
+  assert.ok(completeDefinitionProblems(weakened).length > 0, 'removing the exit 0 clause must fail the check');
+});
+
+test('a status line that claims complete must name the exit 0 evidence', () => {
+  assert.deepEqual(completionClaimProblems(read('README.md')), []);
+  assert.ok(completionClaimProblems('> **Status, verified:** **complete.**').length > 0, 'complete without exit 0 must fail');
 });
 
 test('only the allowlisted keys and no secret-shaped value is in this repo own files', () => {
