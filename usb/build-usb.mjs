@@ -492,7 +492,7 @@ export function buildUsb({ reposDir, outDir, usbDir = HERE, allowlistOverride = 
   const collect = (dir, rel) => {
     for (const ent of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       const r = rel ? rel + '/' + ent.name : ent.name;
-      if (r === cfg.archive) continue;
+      if (r === cfg.archive || r === 'build-report.json') continue;
       const p = path.join(dir, ent.name);
       if (ent.isDirectory()) collect(p, r); else if (ent.isFile()) entries.push(r);
     }
